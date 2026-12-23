@@ -46,7 +46,9 @@ public sealed class FirstPersonExploreController : MonoBehaviour
     private void UpdateLook()
     {
         Vector2 look = inputSource.Look * lookSensitivity;
-        transform.Rotate(Vector3.up, look.x, Space.World);
+        Quaternion targetYaw = transform.rotation * Quaternion.Euler(0f, look.x, 0f);
+        transform.rotation = Quaternion.Slerp(transform.rotation, targetYaw,
+            1f - Mathf.Exp(-rotationSmoothness * Time.deltaTime));
 
         pitch = Mathf.Clamp(pitch - look.y, minPitch, maxPitch);
         playerCamera.localRotation = Quaternion.Euler(pitch, 0f, 0f);
