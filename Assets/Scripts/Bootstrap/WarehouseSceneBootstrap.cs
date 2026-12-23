@@ -17,6 +17,7 @@ namespace StrikeArena.Bootstrap
 
         private void Awake()
         {
+            gameObject.AddComponent<MobileRuntimeSettings>();
             SetupCamera();
 
             if (createWarehouse)
@@ -39,6 +40,8 @@ namespace StrikeArena.Bootstrap
             {
                 existing.transform.SetPositionAndRotation(cameraPosition, Quaternion.Euler(cameraRotation));
                 existing.fieldOfView = 68f;
+                if (existing.GetComponent<StrikeArena.Environment.ArenaBackdropOrbit>() == null)
+                    existing.gameObject.AddComponent<StrikeArena.Environment.ArenaBackdropOrbit>();
                 existing.nearClipPlane = 0.1f;
                 existing.farClipPlane = 250f;
                 if (existing.GetComponent<AudioListener>() == null)
@@ -53,6 +56,7 @@ namespace StrikeArena.Bootstrap
             camera.fieldOfView = 68f;
             camera.nearClipPlane = 0.1f;
             camera.farClipPlane = 250f;
+            cameraObject.AddComponent<StrikeArena.Environment.ArenaBackdropOrbit>();
             camera.clearFlags = CameraClearFlags.SolidColor;
             camera.backgroundColor = new Color(0.015f, 0.025f, 0.045f);
             cameraObject.AddComponent<AudioListener>();
