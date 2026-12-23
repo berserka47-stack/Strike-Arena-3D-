@@ -12,7 +12,6 @@ namespace StrikeArena.Environment
         [Header("World size")]
         [SerializeField] private float worldSize = 180f;
         [SerializeField] private int houseRowsPerSide = 3;
-        [SerializeField] private bool addDecor = true;
 
         private Transform root;
         private Material grass, road, sidewalk, plasterA, plasterB, plasterC;
@@ -294,8 +293,7 @@ namespace StrikeArena.Environment
             Block("Street lamp pole",p+new Vector3(0,3.2f,0),new Vector3(.22f,6.4f,.22f),stone);
             Block("Street lamp arm",p+new Vector3(.8f,6.2f,0),new Vector3(1.8f,.18f,.18f),stone);
             Sphere("Warm lamp",p+new Vector3(1.55f,6f,0),new Vector3(.65f,.45f,.65f),lampGlow);
-            var lo=new GameObject("Street light"); lo.transform.SetParent(root,false); lo.transform.localPosition=p+new Vector3(1.5f,5.8f,0);
-            var l=lo.AddComponent<Light>(); l.type=LightType.Point; l.range=13f; l.intensity=.8f; l.color=new Color(1f,.72f,.42f);
+            // Emissive lamp globe keeps the street readable without dozens of costly point lights.
         }
 
         private void BuildChallengeRoute()
