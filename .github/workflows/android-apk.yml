@@ -1,0 +1,45 @@
+name: Android APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      unityVersion:
+        description: "Exact Unity Editor version (for example, 6000.0.XXf1)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build-android:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Write Unity project version
+        shell: bash
+        run: |
+          mkdir -p ProjectSettings
+          printf 'm_EditorVersion: %s\n' "${{ inputs.unityVersion }}" > ProjectSettings/ProjectVersion.txt
+
+      - name: Build APK with Unity
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        with:
+          projectPath: .
+          unityVersion: ${{ inputs.unityVersion }}
+          targetPlatform: Android
+          buildMethod: StrikeArenaProjectSetup.BuildAndroidApkForCI
+          allowDirtyBuild: true
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: StrikeArena-Android-APK
+          path: Builds/Android/StrikeArena.apk
+          if-no-files-found: error
+          retention-days: 14
