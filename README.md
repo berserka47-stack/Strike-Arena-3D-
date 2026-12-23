@@ -6,6 +6,7 @@ An Android-first, landscape 3D team-arena social game prototype.
 - Android-first landscape layout.
 - First-person-ready camera foundation and a warehouse arena blockout.
 - Slow orbiting 3D camera for the title/menu backdrop.
+- Warehouse visual pass: route markings, start/finish signage, parkour platforms, and relay checkpoints.
 - Main menu: PLAY ONLINE, FRIENDS, SETTINGS.
 - Private-room UI choices for 1v1 and 4v4 challenge formats.
 - Non-violent challenge setup previews: parkour race, team relay, and collect-and-deliver.
@@ -22,7 +23,7 @@ The competitive format is intended for non-violent arena challenges and team obj
 - `Assets/Scripts/Bootstrap/WarehouseSceneBootstrap.cs`: creates the runtime camera, warehouse, menu, and mobile defaults.
 - `Assets/Scripts/Bootstrap/MobileRuntimeSettings.cs`: locks landscape orientation and sets a 60 FPS target.
 - `Assets/Scripts/UI/MainMenuController.cs`: main menu, 1v1/4v4 room-format choices, room-code entry preview, three non-violent challenge setup previews, player profile/cosmetic preview screens, friends search/invitation and lobby chat previews, plus graphics/audio settings previews.
-- `Assets/Scripts/Environment/WarehouseArenaBuilder.cs`: procedural warehouse blockout.
+- `Assets/Scripts/Environment/WarehouseArenaBuilder.cs`: procedural warehouse blockout with route markings, parkour platforms, relay checkpoints, signage, and lighting.
 - `Assets/Scripts/Environment/ArenaBackdropOrbit.cs`: slow orbit camera for the title screen.
 - `Assets/Scripts/Rooms/RoomLobbyController.cs`: earlier standalone private-room UI preview; no online session.
 - `Assets/Scripts/Social/FriendsPanelController.cs`: earlier standalone friends/player-ID UI preview; no backend.
