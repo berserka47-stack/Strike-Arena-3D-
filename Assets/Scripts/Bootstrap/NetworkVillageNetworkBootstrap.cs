@@ -47,7 +47,8 @@ public sealed class NetworkVillageNetworkBootstrap : MonoBehaviour
         avatar.AddComponent<ClientNetworkTransform>();
         avatar.AddComponent<NetworkVillageAvatar>();
         avatar.AddComponent<FirstPersonExploreController>();
-        avatar.SetActive(false);
+        var bodyRenderer = avatar.GetComponent<Renderer>();
+        if (bodyRenderer != null) bodyRenderer.enabled = false;
         DontDestroyOnLoad(avatar);
         return avatar;
     }
