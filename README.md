@@ -8,6 +8,8 @@ An Android-first, landscape 3D team-arena social game prototype.
 - Slow orbiting 3D camera for the title/menu backdrop.
 - Main menu: PLAY ONLINE, FRIENDS, SETTINGS.
 - Private-room UI choices for 1v1 and 4v4 challenge formats.
+- Non-violent challenge setup previews: parkour race, team relay, and collect-and-deliver.
+- Challenge lobby preview with room format and a not-yet-synced ready-player count.
 - Room-code entry preview, player ID and friend-search preview.
 - Future social features: invitations, lobby chat, and player profiles.
 - Settings foundation for graphics, audio, and camera sensitivity.
@@ -19,7 +21,7 @@ The competitive format is intended for non-violent arena challenges and team obj
 ## Prototype files
 - `Assets/Scripts/Bootstrap/WarehouseSceneBootstrap.cs`: creates the runtime camera, warehouse, menu, and mobile defaults.
 - `Assets/Scripts/Bootstrap/MobileRuntimeSettings.cs`: locks landscape orientation and sets a 60 FPS target.
-- `Assets/Scripts/UI/MainMenuController.cs`: main menu, 1v1/4v4 room-format choices, room-code entry preview, friends screen, and settings screen.
+- `Assets/Scripts/UI/MainMenuController.cs`: main menu, 1v1/4v4 room-format choices, room-code entry preview, three non-violent challenge setup previews, friends screen, and settings screen.
 - `Assets/Scripts/Environment/WarehouseArenaBuilder.cs`: procedural warehouse blockout.
 - `Assets/Scripts/Environment/ArenaBackdropOrbit.cs`: slow orbit camera for the title screen.
 - `Assets/Scripts/Rooms/RoomLobbyController.cs`: earlier standalone private-room UI preview; no online session.
