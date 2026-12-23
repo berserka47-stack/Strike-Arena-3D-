@@ -1,35 +1,41 @@
 # Strike Arena 3D
 
-A mobile-first 3D arena social game prototype.
+An Android-first, landscape 3D team-arena social game prototype.
 
-## Project direction
-- Android-first, landscape orientation.
-- First-person camera presentation and a 3D warehouse arena blockout.
-- Main menu with PLAY ONLINE, FRIENDS, and SETTINGS screens.
-- Private room creation and join-by-code flow (currently UI preview only).
-- Friends list, player IDs, invitations, and lobby chat (backend still required).
-- Settings for graphics, audio, and camera sensitivity.
-- Character outfits, gloves, profile cards, banners, and menu themes as safe cosmetic customization.
+## Current direction
+- Android-first landscape layout.
+- First-person-ready camera foundation and a warehouse arena blockout.
+- Slow orbiting 3D camera for the title/menu backdrop.
+- Main menu: PLAY ONLINE, FRIENDS, SETTINGS.
+- Private-room UI choices for 1v1 and 4v4 challenge formats.
+- Room-code entry preview, player ID and friend-search preview.
+- Future social features: invitations, lobby chat, and player profiles.
+- Settings foundation for graphics, audio, and camera sensitivity.
+- Safe cosmetic customization: character outfits, gloves, profile cards, banners, and menu themes.
 - Opening credit: **DEVELOPED BY BAYNIYAZOV**.
 
-## Current prototype files
-- `Assets/Scripts/Bootstrap/WarehouseSceneBootstrap.cs`: creates a camera, warehouse builder, and main menu at runtime.
-- `Assets/Scripts/UI/MainMenuController.cs`: main menu, room-code entry preview, friends screen, and settings screen.
-- `Assets/Scripts/Rooms/RoomLobbyController.cs`: separate private-room UI preview with sample code generation; not an online session.
-- `Assets/Scripts/Social/FriendsPanelController.cs`: separate friends/player-ID UI preview; no backend connection.
-- `Assets/Scripts/Environment/WarehouseArenaBuilder.cs`: procedural warehouse environment blockout.
+The competitive format is intended for non-violent arena challenges and team objectives.
 
-## Unity Editor quick start
-1. Create a new **3D** Unity project.
+## Prototype files
+- `Assets/Scripts/Bootstrap/WarehouseSceneBootstrap.cs`: creates the runtime camera, warehouse, menu, and mobile defaults.
+- `Assets/Scripts/Bootstrap/MobileRuntimeSettings.cs`: locks landscape orientation and sets a 60 FPS target.
+- `Assets/Scripts/UI/MainMenuController.cs`: main menu, 1v1/4v4 room-format choices, room-code entry preview, friends screen, and settings screen.
+- `Assets/Scripts/Environment/WarehouseArenaBuilder.cs`: procedural warehouse blockout.
+- `Assets/Scripts/Environment/ArenaBackdropOrbit.cs`: slow orbit camera for the title screen.
+- `Assets/Scripts/Rooms/RoomLobbyController.cs`: earlier standalone private-room UI preview; no online session.
+- `Assets/Scripts/Social/FriendsPanelController.cs`: earlier standalone friends/player-ID UI preview; no backend.
+
+## Unity Editor setup
+1. Create a new 3D Unity project.
 2. Copy the repository's `Assets/Scripts` folder into the new project's `Assets` folder.
-3. In the Unity Editor, create an empty scene and an empty GameObject named `PrototypeBootstrap`.
-4. Add the `WarehouseSceneBootstrap` component to that GameObject.
-5. Press Play. The prototype should create the warehouse blockout, camera, and menu at runtime.
-6. Check the Console for compile errors before attempting an Android build.
+3. Create an empty scene and an empty GameObject named `PrototypeBootstrap`.
+4. Add the `WarehouseSceneBootstrap` component to it.
+5. Press Play to generate the blockout, menu, and camera at runtime.
+6. Review the Unity Console for errors before building.
 
-The repository is currently a source-code prototype, not a complete Unity project. It does not yet include a validated Unity scene, ProjectSettings, Android build configuration, or a tested APK. The package manifest lists Multiplayer Services and Netcode dependencies, but actual package resolution and API compatibility still need to be checked in the Unity Editor.
+## Honest build status
+This repository is still source code, not a complete Unity project. It does not include validated scenes, ProjectSettings, Android build configuration, or a tested APK. Package resolution, visual quality, performance, and script compatibility have not been validated in Unity.
 
-## Multiplayer and build status
-The room code shown in the current menu is a local sample only. It does not create or join an internet session. Real online rooms require Unity Multiplayer Services/Lobby/Relay and Netcode integration, service configuration, and testing with multiple clients.
+The 1v1/4v4 room choices and room codes are interface previews only. They do not create real online sessions. Real rooms, friends, invitations, chat, and player identity require backend services and multi-client testing.
 
-No APK has been built or device-tested yet. Do not treat this prototype as a finished playable online game.
+No APK has been built or device-tested yet.
