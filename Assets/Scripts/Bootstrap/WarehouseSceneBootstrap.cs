@@ -46,6 +46,8 @@ namespace StrikeArena.Bootstrap
                 existing.farClipPlane = 250f;
                 if (existing.GetComponent<AudioListener>() == null)
                     existing.gameObject.AddComponent<AudioListener>();
+                if (existing.GetComponent<MobileArenaInput>() == null)
+                    existing.gameObject.AddComponent<MobileArenaInput>();
                 return;
             }
 
@@ -60,6 +62,7 @@ namespace StrikeArena.Bootstrap
             camera.clearFlags = CameraClearFlags.SolidColor;
             camera.backgroundColor = new Color(0.015f, 0.025f, 0.045f);
             cameraObject.AddComponent<AudioListener>();
+            cameraObject.AddComponent<MobileArenaInput>();
         }
     }
 }
