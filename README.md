@@ -76,3 +76,21 @@ No APK has been built or device-tested yet.
 - This milestone supports private online room membership and invitations for peaceful village co-exploration only. It does not implement combat.
 - **Not yet complete:** networked player avatars and synchronized movement in the village have not been implemented. A room code and member list alone do not mean players can yet see or move around together in the 3D world.
 - **Required external setup:** the Unity project must be linked to a Unity Gaming Services project with Multiplayer/Relay services enabled and the package dependencies resolved. The repository still lacks a validated Unity project configuration and has not been compiled or tested on Android.
+
+
+## Unity project preparation and Android APK
+
+The repository now includes an Editor helper:
+- `Assets/Editor/StrikeArenaProjectSetup.cs`
+- In Unity Editor, open **Tools > Strike Arena > Prepare Project**. It creates `Assets/Scenes/StrikeArena.unity`, adds the runtime bootstrap, registers the scene for builds, and applies Android package/orientation/ARM64 settings.
+- To build, install Unity's **Android Build Support** (including SDK/NDK and OpenJDK), open the project in Unity, resolve packages, then choose **Tools > Strike Arena > Build Android APK**.
+- The output path is `Builds/Android/StrikeArena.apk`.
+
+## Current implementation and verification limits
+
+- The runtime bootstrap connects the village scene, mobile controls, first-person peaceful exploration, and online-session/network-avatar setup.
+- The online room controller creates private 2-player or 8-player Unity Multiplayer Services sessions and joins by code.
+- Network avatar and client-authoritative transform scripts provide the player-spawn/movement synchronization foundation.
+- **Not verified yet:** this repository has not been opened or compiled in a Unity Editor in this environment. Package compatibility, Unity Gaming Services project linkage/Relay configuration, two-device movement synchronization, touch controls, performance, and Android APK installation still require real Unity/device testing.
+- The editor helper prepares the project and invokes Unity's Android build pipeline; it does not itself run Unity or produce an APK on GitHub.
+- The village remains a procedural visual blockout, not final polished 3D art.
