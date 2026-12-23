@@ -43,9 +43,10 @@ namespace StrikeArena.UI
             var root = CreateScreen("MainMenu");
             AddText(root.transform, gameTitle, 68, new Vector2(0, 330), new Vector2(1000, 120));
             AddText(root.transform, "DEVELOPED BY BAYNIYAZOV", 22, new Vector2(0, 250), new Vector2(700, 50));
-            AddButton(root.transform, "PLAY ONLINE", new Vector2(0, 90), ShowOnline);
-            AddButton(root.transform, "FRIENDS", new Vector2(0, -25), ShowFriends);
-            AddButton(root.transform, "SETTINGS", new Vector2(0, -140), ShowSettings);
+            AddButton(root.transform, "PLAY ONLINE", new Vector2(0, 115), ShowOnline);
+            AddButton(root.transform, "PROFILE & STYLE", new Vector2(0, 15), ShowProfile);
+            AddButton(root.transform, "FRIENDS", new Vector2(0, -85), ShowFriends);
+            AddButton(root.transform, "SETTINGS", new Vector2(0, -185), ShowSettings);
             AddText(root.transform, "ANDROID  |  MULTIPLAYER ARENA", 18, new Vector2(0, -430), new Vector2(700, 40));
         }
 
@@ -127,6 +128,38 @@ namespace StrikeArena.UI
             AddInputField(root.transform, "Enter player ID", new Vector2(0, -45), new Vector2(520, 72));
             AddText(root.transform, "Friend search and invitations are not connected yet.", 18, new Vector2(0, -145), new Vector2(1000, 50));
             AddButton(root.transform, "BACK", new Vector2(0, -300), ShowMainMenu);
+        }
+
+        private void ShowProfile()
+        {
+            var root = CreateScreen("PlayerProfile");
+            AddText(root.transform, "PLAYER PROFILE", 56, new Vector2(0, 320), new Vector2(900, 90));
+            AddText(root.transform, "PLAYER  /  SA-000001", 27, new Vector2(0, 235), new Vector2(800, 55));
+            AddText(root.transform, "CUSTOMIZE YOUR LOOK", 22, new Vector2(0, 165), new Vector2(800, 45));
+            AddButton(root.transform, "CHARACTER OUTFITS", new Vector2(0, 80),
+                () => ShowCosmeticPreview("OUTFITS", "Choose a visual outfit for your character."));
+            AddButton(root.transform, "GLOVES", new Vector2(0, -15),
+                () => ShowCosmeticPreview("GLOVES", "Choose a color and style for your character gloves."));
+            AddButton(root.transform, "PROFILE CARDS & BANNERS", new Vector2(0, -110),
+                () => ShowCosmeticPreview("PROFILE CARDS & BANNERS", "Personalize your player identity."));
+            AddButton(root.transform, "MENU THEMES", new Vector2(0, -205),
+                () => ShowCosmeticPreview("MENU THEMES", "Choose the look of your game menus."));
+            AddText(root.transform, "Cosmetic choices are previews; saving and account sync are not connected.",
+                16, new Vector2(0, -330), new Vector2(1100, 45));
+            AddButton(root.transform, "BACK", new Vector2(0, -435), ShowMainMenu);
+        }
+
+        private void ShowCosmeticPreview(string category, string description)
+        {
+            var root = CreateScreen("CosmeticPreview");
+            AddText(root.transform, "STYLE COLLECTION", 52, new Vector2(0, 300), new Vector2(1000, 90));
+            AddText(root.transform, category, 36, new Vector2(0, 210), new Vector2(1000, 65));
+            AddText(root.transform, description, 23, new Vector2(0, 100), new Vector2(1100, 90));
+            AddText(root.transform, "ITEM SLOT  01     ITEM SLOT  02     ITEM SLOT  03", 22,
+                new Vector2(0, -15), new Vector2(1200, 65));
+            AddText(root.transform, "Preview collection — visual assets and saving will be added later.",
+                17, new Vector2(0, -130), new Vector2(1100, 55));
+            AddButton(root.transform, "BACK TO PROFILE", new Vector2(0, -280), ShowProfile);
         }
 
         private void ShowSettings()
