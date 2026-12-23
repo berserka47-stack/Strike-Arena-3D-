@@ -64,17 +64,18 @@ namespace StrikeArena.UI
 
         private void ShowOnline()
         {
-            var root = CreateScreen("OnlineRooms");
-            AddText(root.transform, "ONLINE ROOMS", 58, new Vector2(0, 330), new Vector2(900, 100));
-            AddText(root.transform, "Create a private room or enter a friend's room code.", 24, new Vector2(0, 230), new Vector2(1100, 60));
-            AddButton(root.transform, "1V1 ROOM", new Vector2(0, 135), () => CreateRoomPreview(2));
-            AddButton(root.transform, "4V4 TEAM ROOM", new Vector2(0, 35), () => CreateRoomPreview(8));
+            var online = FindObjectOfType<OnlineVillageSessionController>();
+            if (online != null)
+            {
+                online.Open();
+                return;
+            }
 
-            AddText(root.transform, "ROOM CODE", 22, new Vector2(0, -80), new Vector2(500, 45));
-            var codeInput = AddInputField(root.transform, "Enter room code", new Vector2(0, -145), new Vector2(520, 72));
-            AddButton(root.transform, "JOIN ROOM", new Vector2(0, -240), () => JoinRoomPreview(codeInput.text));
-            AddText(root.transform, "Online sessions will be connected after the interface milestone.", 18, new Vector2(0, -335), new Vector2(1100, 50));
-            AddButton(root.transform, "BACK", new Vector2(0, -435), ShowMainMenu);
+            var root = CreateScreen("OnlineUnavailable");
+            AddText(root.transform, "ONLINE ROOMS", 58, new Vector2(0, 330), new Vector2(900, 100));
+            AddText(root.transform, "Online session service is not available in this build.", 24,
+                new Vector2(0, 180), new Vector2(1100, 70));
+            AddButton(root.transform, "BACK", new Vector2(0, -250), ShowMainMenu);
         }
 
         private bool localPlayerReady;
