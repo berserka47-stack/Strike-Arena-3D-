@@ -55,8 +55,8 @@ namespace StrikeArena.UI
             var root = CreateScreen("OnlineRooms");
             AddText(root.transform, "ONLINE ROOMS", 58, new Vector2(0, 330), new Vector2(900, 100));
             AddText(root.transform, "Create a private room or enter a friend's room code.", 24, new Vector2(0, 230), new Vector2(1100, 60));
-            AddButton(root.transform, "1V1 CHALLENGE ROOM", new Vector2(0, 135), () => CreateRoomPreview(2));
-            AddButton(root.transform, "4V4 TEAM CHALLENGE ROOM", new Vector2(0, 35), () => CreateRoomPreview(8));
+            AddButton(root.transform, "1V1 ROOM", new Vector2(0, 135), () => CreateRoomPreview(2));
+            AddButton(root.transform, "4V4 TEAM ROOM", new Vector2(0, 35), () => CreateRoomPreview(8));
 
             AddText(root.transform, "ROOM CODE", 22, new Vector2(0, -80), new Vector2(500, 45));
             var codeInput = AddInputField(root.transform, "Enter room code", new Vector2(0, -145), new Vector2(520, 72));
