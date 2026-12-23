@@ -56,3 +56,12 @@ No APK has been built or device-tested yet.
 - Cosmetic item selections and local graphics/audio/sensitivity settings now persist on the device.
 - The village remains scenery only. No parkour, races, collection tasks, checkpoints, weapons, or combat mechanics are included.
 - Room codes, player slots, and ready status are still local UI previews; real online matchmaking, accounts, invites, and synchronized readiness are not connected.
+
+
+## First-person village exploration integration
+
+- The main menu now includes an **EXPLORE VILLAGE** entry.
+- Selecting it creates a local CharacterController player at the village square, reparents the existing camera, and connects the existing MobileArenaInput to FirstPersonExploreController.
+- The existing mobile touch HUD remains visible; a Back to Menu button restores the menu camera.
+- This is peaceful environment exploration only. It does not add weapons, combat, damage, or attack functionality.
+- This integration is source-code complete but has not been compiled or device-tested in Unity. Touch behavior, camera transitions, collision, and Android compatibility still require validation.
