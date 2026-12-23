@@ -6,7 +6,7 @@ An Android-first, landscape 3D outdoor village-world team challenge prototype.
 - Android-first landscape layout.
 - Outdoor village map foundation with residential streets, individual homes, shops, a community hall, central square, fountain, park, pond, gardens, trees, street furniture, bus stop, playground, traditional well, farmers market, community notice board, outdoor festival stage, and distant green hills.
 - Slow orbiting 3D camera for the title/menu backdrop.
-- Village challenge route with visible checkpoints, start/finish markers, and multiple routes through the town.
+- Village environment is visual scenery for 1v1 and 4v4 match spaces; no parkour, race, collection, or checkpoint objectives.
 - Main menu: PLAY ONLINE, FRIENDS, SETTINGS.
 - Private-room UI choices for 1v1 and 4v4 challenge formats.
 - Non-violent challenge setup previews: parkour race, team relay, and collect-and-deliver.
@@ -25,7 +25,7 @@ The competitive format is intended for non-violent arena challenges and team obj
 - `Assets/Scripts/Bootstrap/MobileRuntimeSettings.cs`: locks landscape orientation and sets a 60 FPS target.
 - `Assets/Scripts/Input/MobileArenaInput.cs`: reads safe movement, camera-look, jump, and interact input; attached to the runtime camera by the bootstrap.
 - `Assets/Scripts/UI/MainMenuController.cs`: main menu, 1v1/4v4 room-format choices, room-code entry preview, three non-violent challenge setup previews, player profile/cosmetic preview screens, friends search/invitation and lobby chat previews, plus graphics/audio settings previews.
-- `Assets/Scripts/Environment/VillageArenaBuilder.cs`: procedural outdoor village with homes, public buildings, streets, plaza, park, pond, gardens, trees, lamps, bus stop, playground, well, market stalls, notice board, festival stage, and challenge checkpoints.
+- `Assets/Scripts/Environment/VillageArenaBuilder.cs`: procedural outdoor village with homes, public buildings, streets, plaza, park, pond, gardens, trees, lamps, bus stop, playground, well, market stalls, notice board, festival stage, as visual scenery only.
 - `Assets/Scripts/Environment/WarehouseArenaBuilder.cs`: retained earlier indoor blockout; it is no longer the default environment.
 - `Assets/Scripts/Environment/ArenaBackdropOrbit.cs`: slow orbit camera for the title screen.
 - `Assets/Scripts/Rooms/RoomLobbyController.cs`: earlier standalone private-room UI preview; no online session.
@@ -40,7 +40,7 @@ The competitive format is intended for non-violent arena challenges and team obj
 6. Review the Unity Console for errors before building.
 
 ## Honest build status
-This repository is still source code, not a complete Unity project. It does not include validated scenes, ProjectSettings, Android build configuration, or a tested APK. Package resolution, visual quality, performance, and script compatibility have not been validated in Unity. The village is a procedural blockout made from primitive shapes; it still needs custom art assets, terrain shaping, material polish, and optimization before it can be called a finished map.
+This repository is still source code, not a complete Unity project. It does not include validated scenes, ProjectSettings, Android build configuration, or a tested APK. Package resolution, visual quality, performance, and script compatibility have not been validated in Unity. The village is a visual-only procedural blockout made from primitive shapes; it still needs custom art assets, terrain shaping, material polish, and optimization before it can be called a finished map.
 
 The 1v1/4v4 room choices and room codes are interface previews only. They do not create real online sessions. Profile IDs and cosmetic selections are also local interface previews, not saved accounts or synchronized inventory. Friend search, invitations, chat, and settings choices are previews only; they are not sent, saved, or applied to gameplay. The mobile input component exposes input values but is not yet connected to a player movement controller or visible on-screen joystick graphics. Real rooms, friends, invitations, chat, and player identity require backend services and multi-client testing.
 
