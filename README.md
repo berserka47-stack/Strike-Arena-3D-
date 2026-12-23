@@ -9,8 +9,7 @@ An Android-first, landscape 3D outdoor village-world team challenge prototype.
 - Village environment is visual scenery for 1v1 and 4v4 match spaces; no parkour, race, collection, or checkpoint objectives.
 - Main menu: PLAY ONLINE, FRIENDS, SETTINGS.
 - Private-room UI choices for 1v1 and 4v4 challenge formats.
-- Non-violent challenge setup previews: parkour race, team relay, and collect-and-deliver.
-- Challenge lobby preview with room format and a not-yet-synced ready-player count.
+- Room lobby preview with 1v1/4v4 team slots and a local ready toggle.
 - Room-code entry preview, player ID and friend-search preview.
 - Friends UI previews: player search, invitations, and lobby chat.
 - Settings UI previews: graphics presets, audio on/off choices, and camera sensitivity placeholder.
@@ -18,12 +17,13 @@ An Android-first, landscape 3D outdoor village-world team challenge prototype.
 - Mobile input foundation: left-side touch movement, right-side camera-look swipe, jump/interact touch zones, and optional keyboard/mouse fallback.
 - Opening credit: **DEVELOPED BY BAYNIYAZOV**.
 
-The competitive format is intended for non-violent arena challenges and team objectives.
+The 1v1 and 4v4 selections currently describe room sizes only. The village is visual scenery, not a task, parkour, race, or collection map.
 
 ## Prototype files
 - `Assets/Scripts/Bootstrap/WarehouseSceneBootstrap.cs`: creates the runtime camera, village environment, menu, and mobile defaults.
 - `Assets/Scripts/Bootstrap/MobileRuntimeSettings.cs`: locks landscape orientation and sets a 60 FPS target.
-- `Assets/Scripts/Input/MobileArenaInput.cs`: reads safe movement, camera-look, jump, and interact input; attached to the runtime camera by the bootstrap.
+- `Assets/Scripts/Input/MobileArenaInput.cs`: reads touch movement, camera-look, jump, and interact input; attached to the menu camera by the bootstrap.
+- `Assets/Scripts/Player/FirstPersonExploreController.cs`: first-person movement and camera-look foundation for a separate gameplay player object; it is not wired into the menu scene yet.
 - `Assets/Scripts/UI/MainMenuController.cs`: main menu, 1v1/4v4 room-format choices, room-code entry preview, three non-violent challenge setup previews, player profile/cosmetic preview screens, friends search/invitation and lobby chat previews, plus graphics/audio settings previews.
 - `Assets/Scripts/Environment/VillageArenaBuilder.cs`: procedural outdoor village with homes, public buildings, streets, plaza, park, pond, gardens, trees, lamps, bus stop, playground, well, market stalls, notice board, festival stage, as visual scenery only.
 - `Assets/Scripts/Environment/WarehouseArenaBuilder.cs`: retained earlier indoor blockout; it is no longer the default environment.
@@ -42,13 +42,14 @@ The competitive format is intended for non-violent arena challenges and team obj
 ## Honest build status
 This repository is still source code, not a complete Unity project. It does not include validated scenes, ProjectSettings, Android build configuration, or a tested APK. Package resolution, visual quality, performance, and script compatibility have not been validated in Unity. The village is a visual-only procedural blockout made from primitive shapes; it still needs custom art assets, terrain shaping, material polish, and optimization before it can be called a finished map.
 
-The 1v1/4v4 room choices and room codes are interface previews only. They do not create real online sessions. Profile IDs and cosmetic selections are also local interface previews, not saved accounts or synchronized inventory. Friend search, invitations, chat, and settings choices are previews only; they are not sent, saved, or applied to gameplay. The mobile input component exposes input values but is not yet connected to a player movement controller or visible on-screen joystick graphics. Real rooms, friends, invitations, chat, and player identity require backend services and multi-client testing.
+The 1v1/4v4 room choices, team slots, ready toggle, and room codes are interface previews only. They do not create real online sessions. Profile IDs and cosmetic selections are also local interface previews, not saved accounts or synchronized inventory. Friend search, invitations, chat, and settings choices are previews only; they are not sent, saved, or applied to gameplay. The mobile input component exposes input values but is not yet connected to a player movement controller or visible on-screen joystick graphics. Real rooms, friends, invitations, chat, and player identity require backend services and multi-client testing.
 
 No APK has been built or device-tested yet.
 
 
 ## Latest interface milestone
 
-- The 1v1 and 4v4 room screens now show blue/orange team roster slots and a local Ready / Cancel Ready preview.
+- The 1v1 and 4v4 room screens show blue/orange team roster slots and a local Ready / Cancel Ready preview.
+- Added a first-person movement/camera-look foundation for a future gameplay player object; it is not yet connected to the runtime scene.
 - The village remains scenery only. No parkour, races, collection tasks, checkpoints, weapons, or combat mechanics are included.
 - Room codes, player slots, and ready status are still local UI previews; real online matchmaking, accounts, invites, and synchronized readiness are not connected.
