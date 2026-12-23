@@ -3,9 +3,9 @@ using UnityEngine;
 namespace StrikeArena.Environment
 {
     /// <summary>
-    /// Procedural village-style outdoor map for non-violent team challenges.
+    /// Procedural village-style outdoor map used only as visual scenery.
     /// Builds a small town with streets, homes, shops, a plaza, park, pond,
-    /// gardens, trees, street lights and readable challenge checkpoints.
+    /// gardens, trees and street furniture. No tasks or checkpoints are created.
     /// </summary>
     public sealed class VillageArenaBuilder : MonoBehaviour
     {
