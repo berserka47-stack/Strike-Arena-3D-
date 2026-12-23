@@ -68,18 +68,42 @@ namespace StrikeArena.UI
         {
             generatedRoomCode = Random.Range(100000, 999999).ToString();
             var root = CreateScreen("RoomCreatedPreview");
-            AddText(root.transform, "PRIVATE CHALLENGE ROOM", 50, new Vector2(0, 290), new Vector2(1100, 90));
-            AddText(root.transform, "ROOM CODE", 24, new Vector2(0, 170), new Vector2(500, 50));
-            AddText(root.transform, generatedRoomCode, 72, new Vector2(0, 85), new Vector2(700, 100));
-            AddText(root.transform, maxPlayers == 2 ? "FORMAT  /  1V1" : "FORMAT  /  4V4", 28,
-                new Vector2(0, -15), new Vector2(700, 55));
-            AddText(root.transform, "ROOM CAPACITY  /  " + maxPlayers + " PLAYERS", 22,
-                new Vector2(0, -80), new Vector2(800, 50));
-            AddText(root.transform, "Share this sample code with your friends.", 20,
-                new Vector2(0, -145), new Vector2(900, 50));
-            AddText(root.transform, "Preview only — no online session exists yet.", 18,
-                new Vector2(0, -205), new Vector2(1000, 45));
-            AddButton(root.transform, "BACK TO ROOMS", new Vector2(0, -330), ShowOnline);
+            AddText(root.transform, "PRIVATE CHALLENGE ROOM", 48, new Vector2(0, 300), new Vector2(1100, 80));
+            AddText(root.transform, "ROOM CODE", 20, new Vector2(0, 210), new Vector2(500, 42));
+            AddText(root.transform, generatedRoomCode, 64, new Vector2(0, 145), new Vector2(700, 78));
+            AddText(root.transform, maxPlayers == 2 ? "FORMAT  /  1V1" : "FORMAT  /  4V4", 24,
+                new Vector2(0, 82), new Vector2(700, 48));
+            AddText(root.transform, "ROOM CAPACITY  /  " + maxPlayers + " PLAYERS", 20,
+                new Vector2(0, 30), new Vector2(800, 42));
+            AddText(root.transform, "SELECT A NON-VIOLENT CHALLENGE", 23,
+                new Vector2(0, -42), new Vector2(900, 48));
+            AddButton(root.transform, "PARKOUR RACE", new Vector2(0, -115), () => ShowChallengePreview("PARKOUR RACE", maxPlayers));
+            AddButton(root.transform, "TEAM RELAY", new Vector2(0, -210), () => ShowChallengePreview("TEAM RELAY", maxPlayers));
+            AddButton(root.transform, "COLLECT & DELIVER", new Vector2(0, -305), () => ShowChallengePreview("COLLECT & DELIVER", maxPlayers));
+            AddText(root.transform, "Sample room only — online play is not connected yet.", 16,
+                new Vector2(0, -390), new Vector2(1000, 38));
+            AddButton(root.transform, "BACK TO ROOMS", new Vector2(0, -455), ShowOnline);
+        }
+
+        private void ShowChallengePreview(string mode, int maxPlayers)
+        {
+            var root = CreateScreen("ChallengeSetupPreview");
+            AddText(root.transform, "CHALLENGE SETUP", 54, new Vector2(0, 300), new Vector2(1000, 90));
+            AddText(root.transform, mode, 40, new Vector2(0, 205), new Vector2(1000, 70));
+            AddText(root.transform, "ROOM  /  " + generatedRoomCode, 25, new Vector2(0, 125), new Vector2(800, 50));
+            AddText(root.transform, "FORMAT  /  " + (maxPlayers == 2 ? "1V1" : "4V4"), 23,
+                new Vector2(0, 65), new Vector2(700, 45));
+            AddText(root.transform, "PLAYERS READY  /  0 OF " + maxPlayers, 28,
+                new Vector2(0, -25), new Vector2(850, 55));
+            AddText(root.transform, mode == "PARKOUR RACE"
+                ? "Reach the finish through a skill-based obstacle course."
+                : mode == "TEAM RELAY"
+                    ? "Work together and pass the checkpoint baton."
+                    : "Find, collect and deliver the arena tokens.",
+                22, new Vector2(0, -125), new Vector2(1100, 90));
+            AddText(root.transform, "Ready status and multiplayer sync will be connected with the online service.",
+                17, new Vector2(0, -230), new Vector2(1100, 55));
+            AddButton(root.transform, "BACK TO ROOM", new Vector2(0, -350), () => CreateRoomPreview(maxPlayers));
         }
 
         private void JoinRoomPreview(string code)
