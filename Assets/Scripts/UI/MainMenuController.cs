@@ -267,20 +267,20 @@ namespace StrikeArena.UI
             AddText(root.transform, "GRAPHICS  /  SAVED: " +
                 new[] { "LOW", "BALANCED", "HIGH" }[Mathf.Clamp(PlayerPrefs.GetInt("SA_Graphics", 1), 0, 2)],
                 20, new Vector2(0, 245), new Vector2(900, 45));
-            AddButton(root.transform, "LOW GRAPHICS", new Vector2(-330, 155), () => ShowSettingPreview("Graphics", "Low"));
-            AddButton(root.transform, "BALANCED", new Vector2(0, 155), () => ShowSettingPreview("Graphics", "Balanced"));
-            AddButton(root.transform, "HIGH GRAPHICS", new Vector2(330, 155), () => ShowSettingPreview("Graphics", "High"));
+            AddButton(root.transform, "LOW GRAPHICS", new Vector2(-330, 155), () => ShowSettingPreview("Graphics", "Low"), 300f);
+            AddButton(root.transform, "BALANCED", new Vector2(0, 155), () => ShowSettingPreview("Graphics", "Balanced"), 300f);
+            AddButton(root.transform, "HIGH GRAPHICS", new Vector2(330, 155), () => ShowSettingPreview("Graphics", "High"), 300f);
             AddText(root.transform, "AUDIO  /  " + (PlayerPrefs.GetInt("SA_Audio", 1) == 1 ? "ON" : "OFF"),
                 22, new Vector2(0, 30), new Vector2(700, 45));
-            AddButton(root.transform, "SOUND ON", new Vector2(-180, -50), () => ShowSettingPreview("Audio", "On"));
-            AddButton(root.transform, "SOUND OFF", new Vector2(180, -50), () => ShowSettingPreview("Audio", "Off"));
+            AddButton(root.transform, "SOUND ON", new Vector2(-180, -50), () => ShowSettingPreview("Audio", "On"), 340f);
+            AddButton(root.transform, "SOUND OFF", new Vector2(180, -50), () => ShowSettingPreview("Audio", "Off"), 340f);
             AddText(root.transform, "CAMERA SENSITIVITY", 22, new Vector2(0, -170), new Vector2(700, 45));
             AddText(root.transform, "Current value: " + PlayerPrefs.GetFloat("SA_LookSensitivity", 1f).ToString("0.0"),
                 18, new Vector2(0, -220), new Vector2(700, 38));
             AddButton(root.transform, "LOWER SENSITIVITY", new Vector2(-180, -295),
-                () => ChangeSensitivity(-0.1f));
+                () => ChangeSensitivity(-0.1f), 340f);
             AddButton(root.transform, "RAISE SENSITIVITY", new Vector2(180, -295),
-                () => ChangeSensitivity(0.1f));
+                () => ChangeSensitivity(0.1f), 340f);
             AddButton(root.transform, "BACK", new Vector2(0, -415), ShowMainMenu);
         }
 
@@ -394,12 +394,12 @@ namespace StrikeArena.UI
             image.raycastTarget = false;
         }
 
-        private void AddButton(Transform parent, string label, Vector2 position, UnityAction action)
+        private void AddButton(Transform parent, string label, Vector2 position, UnityAction action, float width = 560f)
         {
             var go = new GameObject("Button_" + label);
             go.transform.SetParent(parent, false);
             var rect = go.AddComponent<RectTransform>();
-            rect.sizeDelta = new Vector2(560, 84);
+            rect.sizeDelta = new Vector2(width, 84);
             rect.anchoredPosition = position;
             var image = go.AddComponent<Image>();
             image.color = new Color(0.035f, 0.36f, 0.49f, 1f);
@@ -414,7 +414,7 @@ namespace StrikeArena.UI
             button.colors = tint;
             button.onClick.AddListener(action);
 
-            AddRect(go.transform, "AccentEdge", new Vector2(-270, 0), new Vector2(6, 84),
+            AddRect(go.transform, "AccentEdge", new Vector2(-width * 0.5f + 3f, 0), new Vector2(6, 84),
                 new Color(0.16f, 0.88f, 1f, 1f));
 
             var labelObject = new GameObject("Label");
