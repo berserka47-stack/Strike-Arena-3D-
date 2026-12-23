@@ -13,6 +13,8 @@ namespace StrikeArena.Environment
         private Material wallMaterial;
         private Material trimMaterial;
         private Material crateMaterial;
+        private Material markingMaterial;
+        private Material checkpointMaterial;
 
         private void Start()
         {
@@ -21,6 +23,9 @@ namespace StrikeArena.Environment
             BuildPillars();
             BuildCeilingBeams();
             BuildDecorativeStacks();
+            BuildFloorMarkings();
+            BuildChallengeCourse();
+            BuildArenaSignage();
             BuildLighting();
         }
 
@@ -30,6 +35,8 @@ namespace StrikeArena.Environment
             wallMaterial = MakeMaterial(new Color(0.19f, 0.23f, 0.27f));
             trimMaterial = MakeMaterial(new Color(0.04f, 0.55f, 0.68f));
             crateMaterial = MakeMaterial(new Color(0.28f, 0.32f, 0.35f));
+            markingMaterial = MakeMaterial(new Color(0.92f, 0.72f, 0.18f));
+            checkpointMaterial = MakeMaterial(new Color(0.05f, 0.72f, 0.86f));
         }
 
         private Material MakeMaterial(Color color)
@@ -102,6 +109,63 @@ namespace StrikeArena.Environment
                         new Vector3(1.6f, 1.5f, 1.6f), crateMaterial);
                 }
             }
+        }
+
+        private void BuildFloorMarkings()
+        {
+            // Bright lane edges and center dashes make routes readable on mobile.
+            float laneZ = -arenaSize.z * 0.22f;
+            CreateBlock("Challenge Lane Left", new Vector3(-arenaSize.x * 0.34f, 0.015f, laneZ),
+                new Vector3(0.12f, 0.03f, arenaSize.z * 0.42f), markingMaterial);
+            CreateBlock("Challenge Lane Right", new Vector3(arenaSize.x * 0.34f, 0.015f, laneZ),
+                new Vector3(0.12f, 0.03f, arenaSize.z * 0.42f), markingMaterial);
+
+            for (int i = 0; i < 7; i++)
+            {
+                float z = -arenaSize.z * 0.38f + i * 2.1f;
+                CreateBlock("Route Center Dash", new Vector3(0f, 0.02f, z),
+                    new Vector3(0.18f, 0.035f, 1.0f), checkpointMaterial);
+            }
+        }
+
+        private void BuildChallengeCourse()
+        {
+            // Non-violent movement obstacles for parkour and relay challenges.
+            CreateBlock("Parkour Platform A", new Vector3(-8f, 0.45f, -2f),
+                new Vector3(3.2f, 0.45f, 3.2f), checkpointMaterial);
+            CreateBlock("Parkour Platform B", new Vector3(-3f, 0.9f, 2f),
+                new Vector3(2.8f, 0.45f, 2.8f), crateMaterial);
+            CreateBlock("Parkour Platform C", new Vector3(2f, 1.35f, -1f),
+                new Vector3(2.8f, 0.45f, 2.8f), checkpointMaterial);
+            CreateBlock("Parkour Platform D", new Vector3(7f, 0.65f, 3f),
+                new Vector3(3.2f, 0.45f, 3.2f), crateMaterial);
+
+            CreateBlock("Relay Checkpoint One", new Vector3(-15f, 2.2f, -9f),
+                new Vector3(0.35f, 4.4f, 0.35f), checkpointMaterial);
+            CreateBlock("Relay Checkpoint Two", new Vector3(15f, 2.2f, 9f),
+                new Vector3(0.35f, 4.4f, 0.35f), checkpointMaterial);
+        }
+
+        private void BuildArenaSignage()
+        {
+            CreateSign("START", new Vector3(0f, 5.8f, -arenaSize.z / 2f + 1.2f));
+            CreateSign("FINISH", new Vector3(0f, 5.8f, arenaSize.z / 2f - 1.2f));
+            CreateSign("TEAM RELAY", new Vector3(-arenaSize.x / 2f + 1.2f, 4.8f, 0f),
+                new Vector3(0f, 90f, 0f));
+        }
+
+        private void CreateSign(string label, Vector3 position, Vector3 rotation = default)
+        {
+            var sign = new GameObject("Arena Sign - " + label);
+            sign.transform.position = position;
+            sign.transform.eulerAngles = rotation;
+            var text = sign.AddComponent<TextMesh>();
+            text.text = label;
+            text.fontSize = 72;
+            text.characterSize = 0.12f;
+            text.anchor = TextAnchor.MiddleCenter;
+            text.alignment = TextAlignment.Center;
+            text.color = new Color(0.35f, 0.92f, 1f);
         }
 
         private void BuildLighting()
