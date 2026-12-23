@@ -31,7 +31,6 @@ namespace StrikeArena.Environment
             BuildGardensAndTrees();
             BuildStreetFurniture();
             BuildVillageLandmarks();
-            BuildChallengeRoute();
             BuildDistantHills();
             BuildLighting();
         }
@@ -355,22 +354,6 @@ namespace StrikeArena.Environment
             for(int i=-3;i<=3;i++)
                 Sphere("Stage light",new Vector3(30f+i*2.1f,7.8f,-55.5f),new Vector3(.45f,.45f,.45f),lampGlow);
             CreateSign("VILLAGE FESTIVAL",new Vector3(30f,5.1f,-56.4f),0f,.11f);
-        }
-
-        private void BuildChallengeRoute()
-        {
-            Vector3[] points={
-                new Vector3(-43f,.25f,-43f),new Vector3(-22f,.25f,-43f),
-                new Vector3(-22f,.25f,22f),new Vector3(22f,.25f,22f),
-                new Vector3(43f,.25f,43f),new Vector3(55f,.25f,-48f)
-            };
-            for(int i=0;i<points.Length;i++)
-            {
-                Sphere("Challenge checkpoint "+(i+1),points[i]+Vector3.up*1.4f,new Vector3(2.2f,2.2f,2.2f),lampGlow);
-                CreateSign("CHECKPOINT "+(i+1),points[i]+new Vector3(0,3.4f,0),0f,.055f);
-            }
-            CreateSign("START",new Vector3(-43f,3.4f,-43f),0f,.08f);
-            CreateSign("FINISH",new Vector3(55f,3.4f,-48f),0f,.08f);
         }
 
         private void BuildDistantHills()
