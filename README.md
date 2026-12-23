@@ -45,3 +45,10 @@ This repository is still source code, not a complete Unity project. It does not 
 The 1v1/4v4 room choices and room codes are interface previews only. They do not create real online sessions. Profile IDs and cosmetic selections are also local interface previews, not saved accounts or synchronized inventory. Friend search, invitations, chat, and settings choices are previews only; they are not sent, saved, or applied to gameplay. The mobile input component exposes input values but is not yet connected to a player movement controller or visible on-screen joystick graphics. Real rooms, friends, invitations, chat, and player identity require backend services and multi-client testing.
 
 No APK has been built or device-tested yet.
+
+
+## Latest interface milestone
+
+- The 1v1 and 4v4 room screens now show blue/orange team roster slots and a local Ready / Cancel Ready preview.
+- The village remains scenery only. No parkour, races, collection tasks, checkpoints, weapons, or combat mechanics are included.
+- Room codes, player slots, and ready status are still local UI previews; real online matchmaking, accounts, invites, and synchronized readiness are not connected.
