@@ -1,4 +1,5 @@
 #if UNITY_EDITOR
+using System;
 using System.IO;
 using UnityEditor;
 using UnityEditor.Build.Reporting;
@@ -19,6 +20,13 @@ public static class StrikeArenaProjectSetup
 
     [MenuItem("Tools/Strike Arena/Prepare Project")]
     public static void PrepareProject()
+    {
+        PrepareProjectCore();
+        if (!Application.isBatchMode)
+            EditorUtility.DisplayDialog("Strike Arena", "Project setup complete. Open the scene and press Play. For APK: Tools > Strike Arena > Build Android APK. Unity Android Build Support is required.", "OK");
+    }
+
+    private static void PrepareProjectCore()
     {
         Directory.CreateDirectory("Assets/Scenes");
         Directory.CreateDirectory("Builds/Android");
@@ -42,21 +50,35 @@ public static class StrikeArenaProjectSetup
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh();
 
-        Debug.Log("Strike Arena scene and Android settings prepared. Link Unity Gaming Services and resolve packages before testing online rooms.");
-        EditorUtility.DisplayDialog("Strike Arena", "Project setup complete. Open the scene and press Play. For APK: Tools > Strike Arena > Build Android APK. Unity Android Build Support is required.", "OK");
+        Debug.Log("Strike Arena scene and Android settings prepared.");
     }
 
     [MenuItem("Tools/Strike Arena/Build Android APK")]
     public static void BuildAndroidApk()
     {
         if (!System.Array.Exists(EditorBuildSettings.scenes, scene => scene.enabled && scene.path == ScenePath))
-        {
-            EditorUtility.DisplayDialog("Strike Arena", "Run Prepare Project first so the startup scene is included.", "OK");
-            return;
-        }
+            PrepareProjectCore();
 
+        BuildAndroidApkCore();
+        if (!Application.isBatchMode)
+        {
+            EditorUtility.RevealInFinder(Path.GetFullPath(ApkPath));
+            EditorUtility.DisplayDialog("Strike Arena", "APK created successfully at:\n" + Path.GetFullPath(ApkPath), "OK");
+        }
+    }
+
+    // Entry point for a licensed Unity Editor running in GitHub Actions batch mode.
+    public static void BuildAndroidApkForCI()
+    {
+        PrepareProjectCore();
+        BuildAndroidApkCore();
+    }
+
+    private static void BuildAndroidApkCore()
+    {
         Directory.CreateDirectory(Path.GetDirectoryName(ApkPath));
-        EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Android, BuildTarget.Android);
+        if (!EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Android, BuildTarget.Android))
+            throw new InvalidOperationException("Could not switch Unity to the Android build target. Install Android Build Support.");
 
         var options = new BuildPlayerOptions
         {
@@ -67,17 +89,10 @@ public static class StrikeArenaProjectSetup
         };
 
         var report = BuildPipeline.BuildPlayer(options);
-        if (report.summary.result == BuildResult.Succeeded)
-        {
-            Debug.Log("Android APK created: " + Path.GetFullPath(ApkPath));
-            EditorUtility.RevealInFinder(Path.GetFullPath(ApkPath));
-            EditorUtility.DisplayDialog("Strike Arena", "APK created successfully at:\n" + Path.GetFullPath(ApkPath), "OK");
-        }
-        else
-        {
-            Debug.LogError("Android build failed: " + report.summary.result + " | " + report.summary.totalErrors + " errors.");
-            EditorUtility.DisplayDialog("Strike Arena", "Build failed. Check the Unity Console and Build report.", "OK");
-        }
+        if (report.summary.result != BuildResult.Succeeded)
+            throw new InvalidOperationException("Android build failed: " + report.summary.result + " | " + report.summary.totalErrors + " errors.");
+
+        Debug.Log("Android APK created: " + Path.GetFullPath(ApkPath));
     }
 }
 #endif
