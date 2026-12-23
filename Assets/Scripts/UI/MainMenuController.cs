@@ -118,7 +118,19 @@ namespace StrikeArena.UI
             rect.offsetMin = Vector2.zero;
             rect.offsetMax = Vector2.zero;
             var background = currentScreen.AddComponent<Image>();
-            background.color = new Color(0.025f, 0.045f, 0.085f, 1f);
+            background.color = new Color(0.018f, 0.032f, 0.058f, 0.96f);
+
+            // Subtle HUD framing keeps the interface consistent on every screen.
+            AddRect(currentScreen.transform, "TopAccent", new Vector2(0, 500), new Vector2(1500, 5),
+                new Color(0.05f, 0.72f, 0.90f, 0.9f));
+            AddRect(currentScreen.transform, "LeftAccent", new Vector2(-925, 0), new Vector2(5, 820),
+                new Color(0.05f, 0.58f, 0.76f, 0.65f));
+            AddRect(currentScreen.transform, "RightAccent", new Vector2(925, 0), new Vector2(5, 820),
+                new Color(0.05f, 0.58f, 0.76f, 0.65f));
+            AddText(currentScreen.transform, "SA  /  MOBILE PROTOTYPE", 16,
+                new Vector2(-690, 465), new Vector2(420, 35));
+            AddText(currentScreen.transform, "BUILD  0.1  •  PRE-ALPHA", 16,
+                new Vector2(690, 465), new Vector2(420, 35));
             return currentScreen;
         }
 
@@ -185,6 +197,18 @@ namespace StrikeArena.UI
             return input;
         }
 
+        private void AddRect(Transform parent, string objectName, Vector2 position, Vector2 dimensions, Color color)
+        {
+            var go = new GameObject(objectName);
+            go.transform.SetParent(parent, false);
+            var rect = go.AddComponent<RectTransform>();
+            rect.sizeDelta = dimensions;
+            rect.anchoredPosition = position;
+            var image = go.AddComponent<Image>();
+            image.color = color;
+            image.raycastTarget = false;
+        }
+
         private void AddButton(Transform parent, string label, Vector2 position, UnityAction action)
         {
             var go = new GameObject("Button_" + label);
@@ -193,10 +217,20 @@ namespace StrikeArena.UI
             rect.sizeDelta = new Vector2(560, 84);
             rect.anchoredPosition = position;
             var image = go.AddComponent<Image>();
-            image.color = new Color(0.04f, 0.62f, 0.82f, 1f);
+            image.color = new Color(0.035f, 0.36f, 0.49f, 1f);
             var button = go.AddComponent<Button>();
             button.targetGraphic = image;
+            var tint = button.colors;
+            tint.normalColor = Color.white;
+            tint.highlightedColor = new Color(0.72f, 0.96f, 1f, 1f);
+            tint.pressedColor = new Color(0.48f, 0.82f, 0.92f, 1f);
+            tint.selectedColor = new Color(0.85f, 0.98f, 1f, 1f);
+            tint.fadeDuration = 0.12f;
+            button.colors = tint;
             button.onClick.AddListener(action);
+
+            AddRect(go.transform, "AccentEdge", new Vector2(-270, 0), new Vector2(6, 84),
+                new Color(0.16f, 0.88f, 1f, 1f));
 
             var labelObject = new GameObject("Label");
             labelObject.transform.SetParent(go.transform, false);
