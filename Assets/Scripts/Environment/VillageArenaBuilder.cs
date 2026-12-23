@@ -30,6 +30,7 @@ namespace StrikeArena.Environment
             BuildParkAndPond();
             BuildGardensAndTrees();
             BuildStreetFurniture();
+            BuildVillageLandmarks();
             BuildChallengeRoute();
             BuildDistantHills();
             BuildLighting();
@@ -294,6 +295,66 @@ namespace StrikeArena.Environment
             Block("Street lamp arm",p+new Vector3(.8f,6.2f,0),new Vector3(1.8f,.18f,.18f),stone);
             Sphere("Warm lamp",p+new Vector3(1.55f,6f,0),new Vector3(.65f,.45f,.65f),lampGlow);
             // Emissive lamp globe keeps the street readable without dozens of costly point lights.
+        }
+
+
+        private void BuildVillageLandmarks()
+        {
+            // Small bus stop at the village entrance.
+            Block("Bus stop platform",new Vector3(-57f,.35f,67f),new Vector3(12f,.35f,5f),stone);
+            Block("Bus shelter roof",new Vector3(-57f,3.4f,67f),new Vector3(12f,.35f,5f),darkRoof);
+            for(int x=-1;x<=1;x+=2)
+            {
+                Block("Bus shelter post",new Vector3(-57f+x*5f,1.8f,67f),new Vector3(.22f,3.2f,.22f),wood);
+                Block("Bus shelter glass",new Vector3(-57f+x*2.5f,1.8f,67f),new Vector3(.12f,2.7f,3.8f),glass);
+            }
+            CreateSign("BUS STOP",new Vector3(-57f,4.7f,64f),0f,.10f);
+
+            // Children's play area: slide, climbing frame and swings.
+            Block("Playground safety floor",new Vector3(56f,.35f,20f),new Vector3(27f,.25f,22f),path);
+            Block("Playground green mat",new Vector3(56f,.50f,20f),new Vector3(23f,.10f,18f),grass);
+            Block("Slide platform",new Vector3(50f,2.2f,17f),new Vector3(3f,.35f,3f),paint);
+            Block("Slide ramp",new Vector3(50f,1.1f,14f),new Vector3(2.8f,.18f,6.5f),glass);
+            Block("Slide ladder",new Vector3(47.8f,1.2f,17f),new Vector3(.18f,2.4f,3f),wood);
+            Block("Swing top bar",new Vector3(62f,4.2f,23f),new Vector3(9f,.25f,.25f),wood);
+            for(int x=-1;x<=1;x+=2)
+                Block("Swing support",new Vector3(62f+x*4f,2.2f,23f),new Vector3(.25f,4.4f,.25f),wood);
+            for(int i=-1;i<=1;i+=2)
+            {
+                Block("Swing rope",new Vector3(62f+i*1.6f,2.8f,23f),new Vector3(.08f,2.5f,.08f),trim);
+                Block("Swing seat",new Vector3(62f+i*1.6f,1.45f,23f),new Vector3(1.2f,.18f,.65f),paint);
+            }
+            CreateSign("PLAYGROUND",new Vector3(56f,4.5f,8f),0f,.09f);
+
+            // A traditional village well and a small produce market.
+            Sphere("Old stone well",new Vector3(-46f,.9f,42f),new Vector3(4.4f,1.8f,4.4f),stone);
+            Sphere("Well water",new Vector3(-46f,1.85f,42f),new Vector3(3.2f,.12f,3.2f),water);
+            Block("Well roof support left",new Vector3(-48f,3.1f,42f),new Vector3(.18f,3.2f,.18f),wood);
+            Block("Well roof support right",new Vector3(-44f,3.1f,42f),new Vector3(.18f,3.2f,.18f),wood);
+            Block("Well canopy",new Vector3(-46f,4.8f,42f),new Vector3(5.5f,.35f,4.8f),roof);
+            CreateSign("OLD VILLAGE WELL",new Vector3(-46f,6f,37f),0f,.065f);
+
+            for(int i=0;i<4;i++)
+            {
+                float x=31f+i*5.5f;
+                Block("Market stall counter",new Vector3(x,.95f,45f),new Vector3(4.5f,1.2f,3.2f),wood);
+                Block("Market stall canopy",new Vector3(x,3.1f,45f),new Vector3(5f,.25f,4f),i%2==0?paint:plasterC);
+                for(int side=-1;side<=1;side+=2)
+                    Block("Market stall post",new Vector3(x+side*2.2f,2f,45f),new Vector3(.15f,2.2f,.15f),wood);
+                for(int j=0;j<3;j++)
+                    Sphere("Produce display",new Vector3(x-1.2f+j*1.2f,1.75f,44.5f),new Vector3(.65f,.65f,.65f),j%2==0?flower:leafB);
+            }
+            CreateSign("FARMERS MARKET",new Vector3(39f,4.5f,40f),0f,.085f);
+
+            // Community notice board and a small outdoor gathering stage.
+            Block("Notice board legs",new Vector3(-32f,1.5f,-33f),new Vector3(4f,3f,.25f),wood);
+            Block("Notice board panel",new Vector3(-32f,3.2f,-33f),new Vector3(5.5f,1.5f,.35f),trim);
+            CreateSign("COMMUNITY EVENTS",new Vector3(-32f,3.2f,-33.25f),0f,.055f);
+            Block("Village stage",new Vector3(30f,.8f,-52f),new Vector3(17f,1.2f,9f),wood);
+            Block("Stage backdrop",new Vector3(30f,4.2f,-56f),new Vector3(17f,6.8f,.6f),plasterB);
+            for(int i=-3;i<=3;i++)
+                Sphere("Stage light",new Vector3(30f+i*2.1f,7.8f,-55.5f),new Vector3(.45f,.45f,.45f),lampGlow);
+            CreateSign("VILLAGE FESTIVAL",new Vector3(30f,5.1f,-56.4f),0f,.11f);
         }
 
         private void BuildChallengeRoute()
