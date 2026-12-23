@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Events;
+using Unity.Netcode;
 using StrikeArena.UI;
 
 /// <summary>
@@ -16,6 +17,7 @@ public sealed class VillageExploreSession : MonoBehaviour
     private Vector3 menuCameraPosition;
     private Quaternion menuCameraRotation;
     private bool exploring;
+    private bool usingNetworkPlayer;
 
     public void EnterVillage()
     {
@@ -30,16 +32,27 @@ public sealed class VillageExploreSession : MonoBehaviour
         var orbit = sceneCamera.GetComponent<StrikeArena.Environment.ArenaBackdropOrbit>();
         if (orbit != null) Destroy(orbit);
 
-        playerRoot = new GameObject("VillageExplorerPlayer").transform;
-        playerRoot.position = new Vector3(0f, 0f, -18f);
-        playerRoot.rotation = Quaternion.identity;
+        var network = NetworkManager.Singleton;
+        usingNetworkPlayer = network != null && network.IsListening &&
+            network.IsClient && network.LocalClient != null &&
+            network.LocalClient.PlayerObject != null;
 
-        var character = playerRoot.gameObject.AddComponent<CharacterController>();
-        character.height = 1.8f;
-        character.radius = 0.34f;
-        character.center = new Vector3(0f, 0.9f, 0f);
-        character.stepOffset = 0.3f;
-        character.slopeLimit = 45f;
+        if (usingNetworkPlayer)
+        {
+            playerRoot = network.LocalClient.PlayerObject.transform;
+        }
+        else
+        {
+            playerRoot = new GameObject("VillageExplorerPlayer").transform;
+            playerRoot.position = new Vector3(0f, 0f, -18f);
+            playerRoot.rotation = Quaternion.identity;
+            var character = playerRoot.gameObject.AddComponent<CharacterController>();
+            character.height = 1.8f;
+            character.radius = 0.34f;
+            character.center = new Vector3(0f, 0.9f, 0f);
+            character.stepOffset = 0.3f;
+            character.slopeLimit = 45f;
+        }
 
         sceneCamera.transform.SetParent(playerRoot, false);
         sceneCamera.transform.localPosition = new Vector3(0f, 1.62f, 0f);
@@ -47,7 +60,9 @@ public sealed class VillageExploreSession : MonoBehaviour
 
         var input = sceneCamera.GetComponent<MobileArenaInput>();
         if (input == null) input = sceneCamera.gameObject.AddComponent<MobileArenaInput>();
-        var controller = playerRoot.gameObject.AddComponent<FirstPersonExploreController>();
+        var controller = playerRoot.GetComponent<FirstPersonExploreController>();
+        if (controller == null)
+            controller = playerRoot.gameObject.AddComponent<FirstPersonExploreController>();
         controller.Initialize(input, sceneCamera.transform);
 
         if (menu != null) menu.SetMenuVisible(false);
@@ -66,7 +81,8 @@ public sealed class VillageExploreSession : MonoBehaviour
                 sceneCamera.gameObject.AddComponent<StrikeArena.Environment.ArenaBackdropOrbit>();
         }
 
-        if (playerRoot != null) Destroy(playerRoot.gameObject);
+        if (playerRoot != null && !usingNetworkPlayer) Destroy(playerRoot.gameObject);
+        usingNetworkPlayer = false;
         if (exitCanvas != null) Destroy(exitCanvas.gameObject);
         if (menu != null) menu.SetMenuVisible(true);
         exploring = false;
