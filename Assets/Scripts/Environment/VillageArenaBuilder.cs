@@ -155,11 +155,11 @@ namespace StrikeArena.Environment
             int index=0;
             for (int row=0;row<houseRowsPerSide;row++)
             {
-                float offset = 25f + row*22f;
+                float offset = 25f + row*24f;
                 for (int sx=-1;sx<=1;sx+=2)
                 for (int sz=-1;sz<=1;sz+=2)
                 {
-                    Vector3 p = new Vector3(sx*(offset+10f),0,sz*(offset+10f));
+                    Vector3 p = new Vector3(sx*offset,0,sz*offset);
                     BuildHouse("Home "+(++index), p, walls[index%walls.Length], index%2==0);
                 }
             }
