@@ -86,8 +86,8 @@ namespace StrikeArena.UI
                 25, new Vector2(0, 185), new Vector2(700, 50));
 
             int slotsPerTeam = activeRoomCapacity / 2;
-            float firstY = activeRoomCapacity == 2 ? 65f : 105f;
-            float step = activeRoomCapacity == 2 ? 0f : 65f;
+            float firstY = activeRoomCapacity == 2 ? 55f : 60f;
+            float step = activeRoomCapacity == 2 ? 0f : 60f;
 
             AddText(root.transform, "TEAM BLUE", 24, new Vector2(-360, 125), new Vector2(420, 48));
             AddText(root.transform, "TEAM ORANGE", 24, new Vector2(360, 125), new Vector2(420, 48));
@@ -106,17 +106,17 @@ namespace StrikeArena.UI
             }
 
             AddText(root.transform, "PLAYERS  /  1 OF " + activeRoomCapacity,
-                21, new Vector2(0, -115), new Vector2(700, 45));
+                21, new Vector2(0, activeRoomCapacity == 2 ? -45 : -205), new Vector2(700, 45));
             AddText(root.transform, localPlayerReady
                 ? "You are ready. Waiting for other players."
                 : "Waiting room preview — invite friends to fill the slots.",
-                18, new Vector2(0, -165), new Vector2(1100, 45));
+                18, new Vector2(0, activeRoomCapacity == 2 ? -100 : -255), new Vector2(1100, 45));
 
             AddButton(root.transform, localPlayerReady ? "CANCEL READY" : "READY UP",
-                new Vector2(0, -255), ToggleLocalReady);
-            AddButton(root.transform, "BACK TO ROOMS", new Vector2(0, -365), ShowOnline);
+                new Vector2(0, activeRoomCapacity == 2 ? -205 : -335), ToggleLocalReady);
+            AddButton(root.transform, "BACK TO ROOMS", new Vector2(0, activeRoomCapacity == 2 ? -310 : -420), ShowOnline);
             AddText(root.transform, "Local interface preview only — online rooms and invitations are not connected yet.",
-                15, new Vector2(0, -445), new Vector2(1200, 38));
+                15, new Vector2(0, activeRoomCapacity == 2 ? -390 : -490), new Vector2(1200, 38));
         }
 
         private void ToggleLocalReady()
