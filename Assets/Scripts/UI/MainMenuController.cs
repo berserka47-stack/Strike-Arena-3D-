@@ -125,9 +125,13 @@ namespace StrikeArena.UI
             AddText(root.transform, "YOUR PLAYER ID", 22, new Vector2(0, 190), new Vector2(600, 50));
             AddText(root.transform, "SA-000001  (sample ID)", 32, new Vector2(0, 125), new Vector2(700, 60));
             AddText(root.transform, "FIND A PLAYER", 22, new Vector2(0, 20), new Vector2(600, 45));
-            AddInputField(root.transform, "Enter player ID", new Vector2(0, -45), new Vector2(520, 72));
-            AddText(root.transform, "Friend search and invitations are not connected yet.", 18, new Vector2(0, -145), new Vector2(1000, 50));
-            AddButton(root.transform, "BACK", new Vector2(0, -300), ShowMainMenu);
+            var playerSearch = AddInputField(root.transform, "Enter player ID", new Vector2(0, -45), new Vector2(520, 72));
+            AddButton(root.transform, "SEARCH PLAYER", new Vector2(0, -140), () => ShowFriendActionPreview(playerSearch.text, "SEARCH"));
+            AddButton(root.transform, "INVITATIONS", new Vector2(0, -240), () => ShowFriendActionPreview("", "INVITATIONS"));
+            AddButton(root.transform, "LOBBY CHAT PREVIEW", new Vector2(0, -340), ShowChatPreview);
+            AddText(root.transform, "Friends, invites and chat need an online service to work.", 16,
+                new Vector2(0, -420), new Vector2(1000, 40));
+            AddButton(root.transform, "BACK", new Vector2(0, -475), ShowMainMenu);
         }
 
         private void ShowProfile()
@@ -162,13 +166,63 @@ namespace StrikeArena.UI
             AddButton(root.transform, "BACK TO PROFILE", new Vector2(0, -280), ShowProfile);
         }
 
+        private void ShowFriendActionPreview(string playerId, string action)
+        {
+            var root = CreateScreen("FriendActionPreview");
+            AddText(root.transform, action == "SEARCH" ? "PLAYER SEARCH" : "FRIEND INVITATIONS",
+                52, new Vector2(0, 285), new Vector2(1000, 90));
+            string detail = action == "SEARCH"
+                ? (string.IsNullOrWhiteSpace(playerId)
+                    ? "Enter a player ID to search."
+                    : "Search request prepared for: " + playerId.Trim())
+                : "No pending invitations in this local preview.";
+            AddText(root.transform, detail, 25, new Vector2(0, 100), new Vector2(1100, 100));
+            AddText(root.transform, "Real player lookup and invite delivery require online accounts.",
+                17, new Vector2(0, -25), new Vector2(1100, 50));
+            AddButton(root.transform, "BACK TO FRIENDS", new Vector2(0, -230), ShowFriends);
+        }
+
+        private void ShowChatPreview()
+        {
+            var root = CreateScreen("LobbyChatPreview");
+            AddText(root.transform, "LOBBY CHAT", 54, new Vector2(0, 300), new Vector2(900, 90));
+            AddRect(root.transform, "ChatPanel", new Vector2(0, 45), new Vector2(1050, 300),
+                new Color(0.07f, 0.11f, 0.17f, 1f));
+            AddText(root.transform, "SYSTEM  /  Welcome to the room.", 21,
+                new Vector2(0, 115), new Vector2(950, 55));
+            AddText(root.transform, "SYSTEM  /  Chat preview — messages are not sent.", 18,
+                new Vector2(0, 45), new Vector2(950, 55));
+            AddInputField(root.transform, "Type a message (preview only)", new Vector2(0, -145),
+                new Vector2(780, 65));
+            AddButton(root.transform, "BACK TO FRIENDS", new Vector2(0, -270), ShowFriends);
+        }
+
+        private void ShowSettingPreview(string category, string choice)
+        {
+            var root = CreateScreen("SettingPreview");
+            AddText(root.transform, "SETTING SELECTED", 52, new Vector2(0, 260), new Vector2(1000, 90));
+            AddText(root.transform, category + "  /  " + choice, 36,
+                new Vector2(0, 130), new Vector2(1000, 70));
+            AddText(root.transform, "This is a UI preview. The selected option is not saved or applied yet.",
+                20, new Vector2(0, 20), new Vector2(1100, 80));
+            AddButton(root.transform, "BACK TO SETTINGS", new Vector2(0, -200), ShowSettings);
+        }
+
         private void ShowSettings()
         {
             var root = CreateScreen("Settings");
             AddText(root.transform, "SETTINGS", 58, new Vector2(0, 300), new Vector2(800, 100));
-            AddText(root.transform, "Graphics, sound and camera sensitivity options will be added here.", 24, new Vector2(0, 100), new Vector2(1100, 100));
-            AddText(root.transform, "Prototype settings screen", 18, new Vector2(0, 15), new Vector2(700, 45));
-            AddButton(root.transform, "BACK", new Vector2(0, -280), ShowMainMenu);
+            AddText(root.transform, "GRAPHICS", 24, new Vector2(0, 205), new Vector2(700, 45));
+            AddButton(root.transform, "LOW GRAPHICS", new Vector2(-330, 130), () => ShowSettingPreview("Graphics", "Low"));
+            AddButton(root.transform, "BALANCED", new Vector2(0, 130), () => ShowSettingPreview("Graphics", "Balanced"));
+            AddButton(root.transform, "HIGH GRAPHICS", new Vector2(330, 130), () => ShowSettingPreview("Graphics", "High"));
+            AddText(root.transform, "AUDIO", 24, new Vector2(0, 40), new Vector2(700, 45));
+            AddButton(root.transform, "SOUND ON", new Vector2(-180, -35), () => ShowSettingPreview("Audio", "On"));
+            AddButton(root.transform, "SOUND OFF", new Vector2(180, -35), () => ShowSettingPreview("Audio", "Off"));
+            AddText(root.transform, "CAMERA SENSITIVITY", 22, new Vector2(0, -145), new Vector2(700, 45));
+            AddText(root.transform, "Sensitivity control will be connected to gameplay camera later.", 17,
+                new Vector2(0, -205), new Vector2(1100, 45));
+            AddButton(root.transform, "BACK", new Vector2(0, -340), ShowMainMenu);
         }
 
         private GameObject CreateScreen(string screenName)
