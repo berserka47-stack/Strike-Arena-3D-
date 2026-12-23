@@ -30,6 +30,7 @@ public sealed class FirstPersonExploreController : MonoBehaviour
     private void Awake()
     {
         character = GetComponent<CharacterController>();
+        lookSensitivity = PlayerPrefs.GetFloat("SA_LookSensitivity", lookSensitivity);
         if (playerCamera != null)
             pitch = playerCamera.localEulerAngles.x;
     }
