@@ -65,3 +65,14 @@ No APK has been built or device-tested yet.
 - The existing mobile touch HUD remains visible; a Back to Menu button restores the menu camera.
 - This is peaceful environment exploration only. It does not add weapons, combat, damage, or attack functionality.
 - This integration is source-code complete but has not been compiled or device-tested in Unity. Touch behavior, camera transitions, collision, and Android compatibility still require validation.
+
+
+## Online friend-room milestone
+
+- Added `OnlineVillageSessionController.cs` using Unity Multiplayer Services SDK 1.1.2.
+- The Play Online menu now opens real private session creation/join flows rather than generating fake local room codes.
+- Players can create a 2-player or 8-player private room, join with a friend's service-generated code, copy the invite code, leave, and see live session membership counts/player IDs.
+- Sessions use anonymous Unity Authentication and Relay networking through `WithRelayNetwork()`.
+- This milestone supports private online room membership and invitations for peaceful village co-exploration only. It does not implement combat.
+- **Not yet complete:** networked player avatars and synchronized movement in the village have not been implemented. A room code and member list alone do not mean players can yet see or move around together in the 3D world.
+- **Required external setup:** the Unity project must be linked to a Unity Gaming Services project with Multiplayer/Relay services enabled and the package dependencies resolved. The repository still lacks a validated Unity project configuration and has not been compiled or tested on Android.
