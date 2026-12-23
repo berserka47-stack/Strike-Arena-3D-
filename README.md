@@ -4,30 +4,32 @@ A mobile-first 3D arena social game prototype.
 
 ## Project direction
 - Android-first, landscape orientation.
-- First-person camera presentation and a polished 3D warehouse arena environment.
-- Main menu with a slowly rotating arena backdrop.
-- Private room creation and join-by-code flow.
-- Friends list, player IDs, invitations, and lobby chat.
+- First-person camera presentation and a 3D warehouse arena blockout.
+- Main menu with PLAY ONLINE, FRIENDS, and SETTINGS screens.
+- Private room creation and join-by-code flow (currently UI preview only).
+- Friends list, player IDs, invitations, and lobby chat (backend still required).
 - Settings for graphics, audio, and camera sensitivity.
-- Character outfits, gloves, profile cards, banners, and menu themes as cosmetic customization.
+- Character outfits, gloves, profile cards, banners, and menu themes as safe cosmetic customization.
 - Opening credit: **DEVELOPED BY BAYNIYAZOV**.
 
-## Initial milestone
-Build and validate the non-combat foundation first:
-1. Main menu and settings UI.
-2. Warehouse arena environment and camera presentation.
-3. Private room/lobby flow and join codes.
-4. Friends/invitation UI and lobby chat.
-5. Android build and device testing.
-
-## Multiplayer architecture
-Use Unity Multiplayer Services with Lobby/Relay and Netcode for GameObjects when the Unity project is created. Keep room creation, room membership, and player identity behind service interfaces so they can be tested independently.
-
-## Prototype files added
-- `Assets/Scripts/UI/MainMenuController.cs`: main menu and settings UI foundation.
-- `Assets/Scripts/Rooms/RoomLobbyController.cs`: private-room UI preview with sample code generation; it does not connect players online yet.
-- `Assets/Scripts/Social/FriendsPanelController.cs`: friends/player-ID UI preview; search and friend requests need backend integration.
+## Current prototype files
+- `Assets/Scripts/Bootstrap/WarehouseSceneBootstrap.cs`: creates a camera, warehouse builder, and main menu at runtime.
+- `Assets/Scripts/UI/MainMenuController.cs`: main menu, room-code entry preview, friends screen, and settings screen.
+- `Assets/Scripts/Rooms/RoomLobbyController.cs`: separate private-room UI preview with sample code generation; not an online session.
+- `Assets/Scripts/Social/FriendsPanelController.cs`: separate friends/player-ID UI preview; no backend connection.
 - `Assets/Scripts/Environment/WarehouseArenaBuilder.cs`: procedural warehouse environment blockout.
 
-## Build status
-These are source foundations, not a finished Unity project or APK. The Unity scene, project configuration, Unity Gaming Services setup, online session integration, device build, and device testing are still outstanding.
+## Unity Editor quick start
+1. Create a new **3D** Unity project.
+2. Copy the repository's `Assets/Scripts` folder into the new project's `Assets` folder.
+3. In the Unity Editor, create an empty scene and an empty GameObject named `PrototypeBootstrap`.
+4. Add the `WarehouseSceneBootstrap` component to that GameObject.
+5. Press Play. The prototype should create the warehouse blockout, camera, and menu at runtime.
+6. Check the Console for compile errors before attempting an Android build.
+
+The repository is currently a source-code prototype, not a complete Unity project. It does not yet include a validated Unity scene, ProjectSettings, Android build configuration, or a tested APK. The package manifest lists Multiplayer Services and Netcode dependencies, but actual package resolution and API compatibility still need to be checked in the Unity Editor.
+
+## Multiplayer and build status
+The room code shown in the current menu is a local sample only. It does not create or join an internet session. Real online rooms require Unity Multiplayer Services/Lobby/Relay and Netcode integration, service configuration, and testing with multiple clients.
+
+No APK has been built or device-tested yet. Do not treat this prototype as a finished playable online game.
