@@ -148,13 +148,13 @@ namespace StrikeArena.Environment
 
         private void BuildArenaSignage()
         {
-            CreateSign("START", new Vector3(0f, 5.8f, -arenaSize.z / 2f + 1.2f));
-            CreateSign("FINISH", new Vector3(0f, 5.8f, arenaSize.z / 2f - 1.2f));
+            CreateSign("START", new Vector3(0f, 5.8f, -arenaSize.z / 2f + 1.2f), Vector3.zero);
+            CreateSign("FINISH", new Vector3(0f, 5.8f, arenaSize.z / 2f - 1.2f), new Vector3(0f, 180f, 0f));
             CreateSign("TEAM RELAY", new Vector3(-arenaSize.x / 2f + 1.2f, 4.8f, 0f),
                 new Vector3(0f, 90f, 0f));
         }
 
-        private void CreateSign(string label, Vector3 position, Vector3 rotation = default)
+        private void CreateSign(string label, Vector3 position, Vector3 rotation)
         {
             var sign = new GameObject("Arena Sign - " + label);
             sign.transform.position = position;
