@@ -3,6 +3,7 @@ using System.IO;
 using UnityEditor;
 using UnityEditor.Build.Reporting;
 using UnityEditor.SceneManagement;
+using UnityEditor.Android;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using StrikeArena.Bootstrap;
@@ -37,7 +38,7 @@ public static class StrikeArenaProjectSetup
         PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android, "com.bayniyazov.strikearena3d");
         PlayerSettings.defaultInterfaceOrientation = UIOrientation.LandscapeLeft;
         PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
-        PlayerSettings.Android.minSdkVersion = Android最低SdkVersion();
+        PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel24;
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh();
 
@@ -48,7 +49,7 @@ public static class StrikeArenaProjectSetup
     [MenuItem("Tools/Strike Arena/Build Android APK")]
     public static void BuildAndroidApk()
     {
-        if (!EditorUserBuildSettings.GetBuildSettingsSceneList().Contains(ScenePath))
+        if (!System.Array.Exists(EditorBuildSettings.scenes, scene => scene.enabled && scene.path == ScenePath))
         {
             EditorUtility.DisplayDialog("Strike Arena", "Run Prepare Project first so the startup scene is included.", "OK");
             return;
@@ -77,11 +78,6 @@ public static class StrikeArenaProjectSetup
             Debug.LogError("Android build failed: " + report.summary.result + " | " + report.summary.totalErrors + " errors.");
             EditorUtility.DisplayDialog("Strike Arena", "Build failed. Check the Unity Console and Build report.", "OK");
         }
-    }
-
-    private static AndroidSdkVersions Android最低SdkVersion()
-    {
-        return AndroidSdkVersions.AndroidApiLevel24;
     }
 }
 #endif
