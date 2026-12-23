@@ -8,7 +8,7 @@ An Android-first, landscape 3D outdoor village-world team challenge prototype.
 - Slow orbiting 3D camera for the title/menu backdrop.
 - Village environment is visual scenery for 1v1 and 4v4 match spaces; no parkour, race, collection, or checkpoint objectives.
 - Main menu: PLAY ONLINE, FRIENDS, SETTINGS.
-- Private-room UI choices for 1v1 and 4v4 challenge formats.
+- Private-room UI choices for 1v1 and 4v4 room sizes.
 - Room lobby preview with 1v1/4v4 team slots and a local ready toggle.
 - Room-code entry preview, player ID and friend-search preview.
 - Friends UI previews: player search, invitations, and lobby chat.
@@ -24,7 +24,7 @@ The 1v1 and 4v4 selections currently describe room sizes only. The village is vi
 - `Assets/Scripts/Bootstrap/MobileRuntimeSettings.cs`: locks landscape orientation and sets a 60 FPS target.
 - `Assets/Scripts/Input/MobileArenaInput.cs`: reads touch movement, camera-look, jump, and interact input; attached to the menu camera by the bootstrap.
 - `Assets/Scripts/Player/FirstPersonExploreController.cs`: first-person movement and camera-look foundation for a separate gameplay player object; it is not wired into the menu scene yet.
-- `Assets/Scripts/UI/MainMenuController.cs`: main menu, 1v1/4v4 room-format choices, room-code entry preview, three non-violent challenge setup previews, player profile/cosmetic preview screens, friends search/invitation and lobby chat previews, plus graphics/audio settings previews.
+- `Assets/Scripts/UI/MainMenuController.cs`: main menu, 1v1/4v4 room-format choices, room-code entry preview, player profile/cosmetic preview screens, friends search/invitation and lobby chat previews, plus graphics/audio settings previews.
 - `Assets/Scripts/Environment/VillageArenaBuilder.cs`: procedural outdoor village with homes, public buildings, streets, plaza, park, pond, gardens, trees, lamps, bus stop, playground, well, market stalls, notice board, festival stage, as visual scenery only.
 - `Assets/Scripts/Environment/WarehouseArenaBuilder.cs`: retained earlier indoor blockout; it is no longer the default environment.
 - `Assets/Scripts/Environment/ArenaBackdropOrbit.cs`: slow orbit camera for the title screen.
