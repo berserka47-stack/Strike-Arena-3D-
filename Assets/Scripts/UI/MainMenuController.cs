@@ -65,46 +65,64 @@ namespace StrikeArena.UI
             AddButton(root.transform, "BACK", new Vector2(0, -435), ShowMainMenu);
         }
 
+        private bool localPlayerReady;
+        private int activeRoomCapacity = 2;
+
         private void CreateRoomPreview(int maxPlayers)
         {
+            activeRoomCapacity = maxPlayers;
+            localPlayerReady = false;
             generatedRoomCode = Random.Range(100000, 999999).ToString();
-            var root = CreateScreen("RoomCreatedPreview");
-            AddText(root.transform, "PRIVATE CHALLENGE ROOM", 48, new Vector2(0, 300), new Vector2(1100, 80));
-            AddText(root.transform, "ROOM CODE", 20, new Vector2(0, 210), new Vector2(500, 42));
-            AddText(root.transform, generatedRoomCode, 64, new Vector2(0, 145), new Vector2(700, 78));
-            AddText(root.transform, maxPlayers == 2 ? "FORMAT  /  1V1" : "FORMAT  /  4V4", 24,
-                new Vector2(0, 82), new Vector2(700, 48));
-            AddText(root.transform, "ROOM CAPACITY  /  " + maxPlayers + " PLAYERS", 20,
-                new Vector2(0, 30), new Vector2(800, 42));
-            AddText(root.transform, "SELECT A NON-VIOLENT CHALLENGE", 23,
-                new Vector2(0, -42), new Vector2(900, 48));
-            AddButton(root.transform, "PARKOUR RACE", new Vector2(0, -115), () => ShowChallengePreview("PARKOUR RACE", maxPlayers));
-            AddButton(root.transform, "TEAM RELAY", new Vector2(0, -210), () => ShowChallengePreview("TEAM RELAY", maxPlayers));
-            AddButton(root.transform, "COLLECT & DELIVER", new Vector2(0, -305), () => ShowChallengePreview("COLLECT & DELIVER", maxPlayers));
-            AddText(root.transform, "Sample room only — online play is not connected yet.", 16,
-                new Vector2(0, -390), new Vector2(1000, 38));
-            AddButton(root.transform, "BACK TO ROOMS", new Vector2(0, -455), ShowOnline);
+            ShowRoomRosterPreview();
         }
 
-        private void ShowChallengePreview(string mode, int maxPlayers)
+        private void ShowRoomRosterPreview()
         {
-            var root = CreateScreen("ChallengeSetupPreview");
-            AddText(root.transform, "CHALLENGE SETUP", 54, new Vector2(0, 300), new Vector2(1000, 90));
-            AddText(root.transform, mode, 40, new Vector2(0, 205), new Vector2(1000, 70));
-            AddText(root.transform, "ROOM  /  " + generatedRoomCode, 25, new Vector2(0, 125), new Vector2(800, 50));
-            AddText(root.transform, "FORMAT  /  " + (maxPlayers == 2 ? "1V1" : "4V4"), 23,
-                new Vector2(0, 65), new Vector2(700, 45));
-            AddText(root.transform, "PLAYERS READY  /  0 OF " + maxPlayers, 28,
-                new Vector2(0, -25), new Vector2(850, 55));
-            AddText(root.transform, mode == "PARKOUR RACE"
-                ? "Reach the finish through a skill-based obstacle course."
-                : mode == "TEAM RELAY"
-                    ? "Work together and pass the checkpoint baton."
-                    : "Find, collect and deliver the arena tokens.",
-                22, new Vector2(0, -125), new Vector2(1100, 90));
-            AddText(root.transform, "Ready status and multiplayer sync will be connected with the online service.",
-                17, new Vector2(0, -230), new Vector2(1100, 55));
-            AddButton(root.transform, "BACK TO ROOM", new Vector2(0, -350), () => CreateRoomPreview(maxPlayers));
+            var root = CreateScreen("RoomRosterPreview");
+            AddText(root.transform, "PRIVATE MATCH ROOM", 48, new Vector2(0, 330), new Vector2(1100, 80));
+            AddText(root.transform, "ROOM CODE  /  " + generatedRoomCode, 30,
+                new Vector2(0, 245), new Vector2(900, 60));
+            AddText(root.transform, activeRoomCapacity == 2 ? "FORMAT  /  1V1" : "FORMAT  /  4V4",
+                25, new Vector2(0, 185), new Vector2(700, 50));
+
+            int slotsPerTeam = activeRoomCapacity / 2;
+            float firstY = activeRoomCapacity == 2 ? 65f : 105f;
+            float step = activeRoomCapacity == 2 ? 0f : 65f;
+
+            AddText(root.transform, "TEAM BLUE", 24, new Vector2(-360, 125), new Vector2(420, 48));
+            AddText(root.transform, "TEAM ORANGE", 24, new Vector2(360, 125), new Vector2(420, 48));
+
+            for (int i = 0; i < slotsPerTeam; i++)
+            {
+                float y = firstY - i * step;
+                string blueName = i == 0 ? (localPlayerReady ? "YOU  /  READY" : "YOU  /  NOT READY") : "OPEN PLAYER SLOT";
+                AddRect(root.transform, "BlueSlot_" + i, new Vector2(-360, y), new Vector2(470, 54),
+                    new Color(0.05f, 0.22f, 0.36f, 1f));
+                AddText(root.transform, blueName, 19, new Vector2(-360, y), new Vector2(450, 48));
+
+                AddRect(root.transform, "OrangeSlot_" + i, new Vector2(360, y), new Vector2(470, 54),
+                    new Color(0.34f, 0.18f, 0.07f, 1f));
+                AddText(root.transform, "OPEN PLAYER SLOT", 19, new Vector2(360, y), new Vector2(450, 48));
+            }
+
+            AddText(root.transform, "PLAYERS  /  1 OF " + activeRoomCapacity,
+                21, new Vector2(0, -115), new Vector2(700, 45));
+            AddText(root.transform, localPlayerReady
+                ? "You are ready. Waiting for other players."
+                : "Waiting room preview — invite friends to fill the slots.",
+                18, new Vector2(0, -165), new Vector2(1100, 45));
+
+            AddButton(root.transform, localPlayerReady ? "CANCEL READY" : "READY UP",
+                new Vector2(0, -255), ToggleLocalReady);
+            AddButton(root.transform, "BACK TO ROOMS", new Vector2(0, -365), ShowOnline);
+            AddText(root.transform, "Local interface preview only — online rooms and invitations are not connected yet.",
+                15, new Vector2(0, -445), new Vector2(1200, 38));
+        }
+
+        private void ToggleLocalReady()
+        {
+            localPlayerReady = !localPlayerReady;
+            ShowRoomRosterPreview();
         }
 
         private void JoinRoomPreview(string code)
