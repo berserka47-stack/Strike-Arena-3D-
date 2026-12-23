@@ -158,6 +158,9 @@ namespace StrikeArena.UI
             AddText(root.transform, "PLAYER PROFILE", 56, new Vector2(0, 320), new Vector2(900, 90));
             AddText(root.transform, "PLAYER  /  SA-000001", 27, new Vector2(0, 235), new Vector2(800, 55));
             AddText(root.transform, "CUSTOMIZE YOUR LOOK", 22, new Vector2(0, 165), new Vector2(800, 45));
+            AddText(root.transform, "EQUIPPED  /  OUTFIT " + (PlayerPrefs.GetInt("SA_Cosmetic_OUTFITS", 0) + 1)
+                + "   •   GLOVES " + (PlayerPrefs.GetInt("SA_Cosmetic_GLOVES", 0) + 1), 18,
+                new Vector2(0, 125), new Vector2(1100, 36));
             AddButton(root.transform, "CHARACTER OUTFITS", new Vector2(0, 80),
                 () => ShowCosmeticPreview("OUTFITS", "Choose a visual outfit for your character."));
             AddButton(root.transform, "GLOVES", new Vector2(0, -15),
@@ -175,13 +178,29 @@ namespace StrikeArena.UI
         {
             var root = CreateScreen("CosmeticPreview");
             AddText(root.transform, "STYLE COLLECTION", 52, new Vector2(0, 300), new Vector2(1000, 90));
-            AddText(root.transform, category, 36, new Vector2(0, 210), new Vector2(1000, 65));
-            AddText(root.transform, description, 23, new Vector2(0, 100), new Vector2(1100, 90));
-            AddText(root.transform, "ITEM SLOT  01     ITEM SLOT  02     ITEM SLOT  03", 22,
-                new Vector2(0, -15), new Vector2(1200, 65));
-            AddText(root.transform, "Preview collection — visual assets and saving will be added later.",
-                17, new Vector2(0, -130), new Vector2(1100, 55));
-            AddButton(root.transform, "BACK TO PROFILE", new Vector2(0, -280), ShowProfile);
+            AddText(root.transform, category, 36, new Vector2(0, 220), new Vector2(1000, 65));
+            AddText(root.transform, description, 21, new Vector2(0, 155), new Vector2(1100, 55));
+
+            string preferenceKey = "SA_Cosmetic_" + category;
+            int selected = PlayerPrefs.GetInt(preferenceKey, 0);
+            AddText(root.transform, "CHOOSE A STYLE", 22, new Vector2(0, 85), new Vector2(700, 42));
+            for (int i = 0; i < 3; i++)
+            {
+                int itemIndex = i;
+                string label = (selected == i ? "EQUIPPED  " : "EQUIP  ") + "ITEM  0" + (i + 1);
+                AddButton(root.transform, label, new Vector2(0, 10 - i * 95),
+                    () => EquipCosmetic(preferenceKey, itemIndex, category));
+            }
+            AddText(root.transform, "Your selection is saved on this device.", 17,
+                new Vector2(0, -285), new Vector2(1000, 42));
+            AddButton(root.transform, "BACK TO PROFILE", new Vector2(0, -390), ShowProfile);
+        }
+
+        private void EquipCosmetic(string key, int itemIndex, string category)
+        {
+            PlayerPrefs.SetInt(key, itemIndex);
+            PlayerPrefs.Save();
+            ShowCosmeticPreview(category, "Choose a visual style for your player profile.");
         }
 
         private void ShowFriendActionPreview(string playerId, string action)
@@ -217,30 +236,60 @@ namespace StrikeArena.UI
 
         private void ShowSettingPreview(string category, string choice)
         {
+            if (category == "Graphics")
+            {
+                int level = choice == "Low" ? 0 : (choice == "Balanced" ? 1 : 2);
+                int safeLevel = Mathf.Clamp(level, 0, Mathf.Max(0, QualitySettings.names.Length - 1));
+                QualitySettings.SetQualityLevel(safeLevel, true);
+                PlayerPrefs.SetInt("SA_Graphics", level);
+            }
+            else if (category == "Audio")
+            {
+                float volume = choice == "On" ? 1f : 0f;
+                AudioListener.volume = volume;
+                PlayerPrefs.SetInt("SA_Audio", volume > 0f ? 1 : 0);
+            }
+            PlayerPrefs.Save();
+
             var root = CreateScreen("SettingPreview");
-            AddText(root.transform, "SETTING SELECTED", 52, new Vector2(0, 260), new Vector2(1000, 90));
+            AddText(root.transform, "SETTING SAVED", 52, new Vector2(0, 260), new Vector2(1000, 90));
             AddText(root.transform, category + "  /  " + choice, 36,
                 new Vector2(0, 130), new Vector2(1000, 70));
-            AddText(root.transform, "This is a UI preview. The selected option is not saved or applied yet.",
-                20, new Vector2(0, 20), new Vector2(1100, 80));
+            AddText(root.transform, "This setting is saved on this device.", 20,
+                new Vector2(0, 20), new Vector2(1100, 80));
             AddButton(root.transform, "BACK TO SETTINGS", new Vector2(0, -200), ShowSettings);
         }
 
         private void ShowSettings()
         {
             var root = CreateScreen("Settings");
-            AddText(root.transform, "SETTINGS", 58, new Vector2(0, 300), new Vector2(800, 100));
-            AddText(root.transform, "GRAPHICS", 24, new Vector2(0, 205), new Vector2(700, 45));
-            AddButton(root.transform, "LOW GRAPHICS", new Vector2(-330, 130), () => ShowSettingPreview("Graphics", "Low"));
-            AddButton(root.transform, "BALANCED", new Vector2(0, 130), () => ShowSettingPreview("Graphics", "Balanced"));
-            AddButton(root.transform, "HIGH GRAPHICS", new Vector2(330, 130), () => ShowSettingPreview("Graphics", "High"));
-            AddText(root.transform, "AUDIO", 24, new Vector2(0, 40), new Vector2(700, 45));
-            AddButton(root.transform, "SOUND ON", new Vector2(-180, -35), () => ShowSettingPreview("Audio", "On"));
-            AddButton(root.transform, "SOUND OFF", new Vector2(180, -35), () => ShowSettingPreview("Audio", "Off"));
-            AddText(root.transform, "CAMERA SENSITIVITY", 22, new Vector2(0, -145), new Vector2(700, 45));
-            AddText(root.transform, "Sensitivity control will be connected to gameplay camera later.", 17,
-                new Vector2(0, -205), new Vector2(1100, 45));
-            AddButton(root.transform, "BACK", new Vector2(0, -340), ShowMainMenu);
+            AddText(root.transform, "SETTINGS", 58, new Vector2(0, 330), new Vector2(800, 100));
+            AddText(root.transform, "GRAPHICS  /  SAVED: " +
+                new[] { "LOW", "BALANCED", "HIGH" }[Mathf.Clamp(PlayerPrefs.GetInt("SA_Graphics", 1), 0, 2)],
+                20, new Vector2(0, 245), new Vector2(900, 45));
+            AddButton(root.transform, "LOW GRAPHICS", new Vector2(-330, 155), () => ShowSettingPreview("Graphics", "Low"));
+            AddButton(root.transform, "BALANCED", new Vector2(0, 155), () => ShowSettingPreview("Graphics", "Balanced"));
+            AddButton(root.transform, "HIGH GRAPHICS", new Vector2(330, 155), () => ShowSettingPreview("Graphics", "High"));
+            AddText(root.transform, "AUDIO  /  " + (PlayerPrefs.GetInt("SA_Audio", 1) == 1 ? "ON" : "OFF"),
+                22, new Vector2(0, 30), new Vector2(700, 45));
+            AddButton(root.transform, "SOUND ON", new Vector2(-180, -50), () => ShowSettingPreview("Audio", "On"));
+            AddButton(root.transform, "SOUND OFF", new Vector2(180, -50), () => ShowSettingPreview("Audio", "Off"));
+            AddText(root.transform, "CAMERA SENSITIVITY", 22, new Vector2(0, -170), new Vector2(700, 45));
+            AddText(root.transform, "Current value: " + PlayerPrefs.GetFloat("SA_LookSensitivity", 1f).ToString("0.0"),
+                18, new Vector2(0, -220), new Vector2(700, 38));
+            AddButton(root.transform, "LOWER SENSITIVITY", new Vector2(-180, -295),
+                () => ChangeSensitivity(-0.1f));
+            AddButton(root.transform, "RAISE SENSITIVITY", new Vector2(180, -295),
+                () => ChangeSensitivity(0.1f));
+            AddButton(root.transform, "BACK", new Vector2(0, -415), ShowMainMenu);
+        }
+
+        private void ChangeSensitivity(float delta)
+        {
+            float value = Mathf.Clamp(PlayerPrefs.GetFloat("SA_LookSensitivity", 1f) + delta, 0.2f, 3f);
+            PlayerPrefs.SetFloat("SA_LookSensitivity", value);
+            PlayerPrefs.Save();
+            ShowSettings();
         }
 
         private GameObject CreateScreen(string screenName)
