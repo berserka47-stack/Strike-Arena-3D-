@@ -54,25 +54,32 @@ namespace StrikeArena.UI
             var root = CreateScreen("OnlineRooms");
             AddText(root.transform, "ONLINE ROOMS", 58, new Vector2(0, 330), new Vector2(900, 100));
             AddText(root.transform, "Create a private room or enter a friend's room code.", 24, new Vector2(0, 230), new Vector2(1100, 60));
-            AddButton(root.transform, "CREATE PRIVATE ROOM", new Vector2(0, 110), CreateRoomPreview);
+            AddButton(root.transform, "1V1 CHALLENGE ROOM", new Vector2(0, 135), () => CreateRoomPreview(2));
+            AddButton(root.transform, "4V4 TEAM CHALLENGE ROOM", new Vector2(0, 35), () => CreateRoomPreview(8));
 
-            AddText(root.transform, "ROOM CODE", 22, new Vector2(0, -5), new Vector2(500, 45));
-            var codeInput = AddInputField(root.transform, "Enter room code", new Vector2(0, -70), new Vector2(520, 72));
-            AddButton(root.transform, "JOIN ROOM", new Vector2(0, -165), () => JoinRoomPreview(codeInput.text));
-            AddText(root.transform, "Preview interface — online connection is not active yet.", 18, new Vector2(0, -285), new Vector2(1100, 50));
-            AddButton(root.transform, "BACK", new Vector2(0, -405), ShowMainMenu);
+            AddText(root.transform, "ROOM CODE", 22, new Vector2(0, -80), new Vector2(500, 45));
+            var codeInput = AddInputField(root.transform, "Enter room code", new Vector2(0, -145), new Vector2(520, 72));
+            AddButton(root.transform, "JOIN ROOM", new Vector2(0, -240), () => JoinRoomPreview(codeInput.text));
+            AddText(root.transform, "Online sessions will be connected after the interface milestone.", 18, new Vector2(0, -335), new Vector2(1100, 50));
+            AddButton(root.transform, "BACK", new Vector2(0, -435), ShowMainMenu);
         }
 
-        private void CreateRoomPreview()
+        private void CreateRoomPreview(int maxPlayers)
         {
             generatedRoomCode = Random.Range(100000, 999999).ToString();
             var root = CreateScreen("RoomCreatedPreview");
-            AddText(root.transform, "PRIVATE ROOM", 56, new Vector2(0, 290), new Vector2(900, 90));
-            AddText(root.transform, "ROOM CODE", 24, new Vector2(0, 150), new Vector2(500, 50));
-            AddText(root.transform, generatedRoomCode, 72, new Vector2(0, 55), new Vector2(700, 100));
-            AddText(root.transform, "Share this sample code with your friends.", 22, new Vector2(0, -55), new Vector2(900, 55));
-            AddText(root.transform, "Demo only: this code does not create an online session.", 18, new Vector2(0, -130), new Vector2(1000, 50));
-            AddButton(root.transform, "BACK TO ROOMS", new Vector2(0, -280), ShowOnline);
+            AddText(root.transform, "PRIVATE CHALLENGE ROOM", 50, new Vector2(0, 290), new Vector2(1100, 90));
+            AddText(root.transform, "ROOM CODE", 24, new Vector2(0, 170), new Vector2(500, 50));
+            AddText(root.transform, generatedRoomCode, 72, new Vector2(0, 85), new Vector2(700, 100));
+            AddText(root.transform, maxPlayers == 2 ? "FORMAT  /  1V1" : "FORMAT  /  4V4", 28,
+                new Vector2(0, -15), new Vector2(700, 55));
+            AddText(root.transform, "ROOM CAPACITY  /  " + maxPlayers + " PLAYERS", 22,
+                new Vector2(0, -80), new Vector2(800, 50));
+            AddText(root.transform, "Share this sample code with your friends.", 20,
+                new Vector2(0, -145), new Vector2(900, 50));
+            AddText(root.transform, "Preview only — no online session exists yet.", 18,
+                new Vector2(0, -205), new Vector2(1000, 45));
+            AddButton(root.transform, "BACK TO ROOMS", new Vector2(0, -330), ShowOnline);
         }
 
         private void JoinRoomPreview(string code)
