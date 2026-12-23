@@ -94,3 +94,15 @@ The repository now includes an Editor helper:
 - **Not verified yet:** this repository has not been opened or compiled in a Unity Editor in this environment. Package compatibility, Unity Gaming Services project linkage/Relay configuration, two-device movement synchronization, touch controls, performance, and Android APK installation still require real Unity/device testing.
 - The editor helper prepares the project and invokes Unity's Android build pipeline; it does not itself run Unity or produce an APK on GitHub.
 - The village remains a procedural visual blockout, not final polished 3D art.
+
+## GitHub Actions Android APK build
+
+A manual GitHub Actions workflow is available at **Actions > Android APK > Run workflow**. It builds with Unity in GitHub's cloud runner and uploads `StrikeArena-Android-APK` as a downloadable artifact.
+
+Before running it:
+1. Add a repository Actions secret named `UNITY_LICENSE` containing a valid Unity license file for the Unity account that is authorized to use the Editor in CI. Never paste license contents, account passwords, or other credentials into chat or commit them to the repository.
+2. Enter the exact Unity Editor version you intend to use (the same version should be used when opening the project locally), for example the full version string shown in Unity Hub.
+3. Run the workflow. If the build succeeds, open the completed run and download the `StrikeArena-Android-APK` artifact.
+
+The workflow creates the missing `ProjectSettings/ProjectVersion.txt` from the version entered at dispatch and calls the batch-mode build method. This workflow has been added but has **not yet been executed**; license validity, package resolution, compilation, and APK installation are not verified until a real run completes successfully.
+
