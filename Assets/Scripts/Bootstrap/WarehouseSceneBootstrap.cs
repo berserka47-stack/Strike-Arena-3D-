@@ -20,6 +20,7 @@ namespace StrikeArena.Bootstrap
             gameObject.AddComponent<MobileRuntimeSettings>();
             SetupCamera();
             gameObject.AddComponent<VillageExploreSession>();
+            gameObject.AddComponent<OnlineVillageSessionController>();
 
             if (createVillage)
             {
