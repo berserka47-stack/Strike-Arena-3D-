@@ -27,6 +27,13 @@ public sealed class FirstPersonExploreController : MonoBehaviour
     private float verticalVelocity;
     private float pitch;
 
+    public void Initialize(MobileArenaInput input, Transform cameraTransform)
+    {
+        inputSource = input;
+        playerCamera = cameraTransform;
+        pitch = 0f;
+    }
+
     private void Awake()
     {
         character = GetComponent<CharacterController>();
