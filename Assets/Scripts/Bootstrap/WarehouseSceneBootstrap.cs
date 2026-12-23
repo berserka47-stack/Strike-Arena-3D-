@@ -1,0 +1,61 @@
+using UnityEngine;
+using StrikeArena.Environment;
+using StrikeArena.UI;
+
+namespace StrikeArena.Bootstrap
+{
+    /// <summary>
+    /// One-component prototype setup for a new empty Unity scene.
+    /// Attach this to an empty GameObject, then press Play.
+    /// </summary>
+    public sealed class WarehouseSceneBootstrap : MonoBehaviour
+    {
+        [SerializeField] private bool createWarehouse = true;
+        [SerializeField] private bool createMainMenu = true;
+        [SerializeField] private Vector3 cameraPosition = new Vector3(0f, 5.5f, -12f);
+        [SerializeField] private Vector3 cameraRotation = new Vector3(8f, 0f, 0f);
+
+        private void Awake()
+        {
+            SetupCamera();
+
+            if (createWarehouse)
+            {
+                var arenaRoot = new GameObject("WarehouseArena");
+                arenaRoot.AddComponent<WarehouseArenaBuilder>();
+            }
+
+            if (createMainMenu)
+            {
+                var menuRoot = new GameObject("MainMenuController");
+                menuRoot.AddComponent<MainMenuController>();
+            }
+        }
+
+        private void SetupCamera()
+        {
+            var existing = Camera.main;
+            if (existing != null)
+            {
+                existing.transform.SetPositionAndRotation(cameraPosition, Quaternion.Euler(cameraRotation));
+                existing.fieldOfView = 68f;
+                existing.nearClipPlane = 0.1f;
+                existing.farClipPlane = 250f;
+                if (existing.GetComponent<AudioListener>() == null)
+                    existing.gameObject.AddComponent<AudioListener>();
+                return;
+            }
+
+            var cameraObject = new GameObject("Main Camera");
+            cameraObject.tag = "MainCamera";
+            cameraObject.transform.SetPositionAndRotation(cameraPosition, Quaternion.Euler(cameraRotation));
+            var camera = cameraObject.AddComponent<Camera>();
+            camera.fieldOfView = 68f;
+            camera.nearClipPlane = 0.1f;
+            camera.farClipPlane = 250f;
+            camera.clearFlags = CameraClearFlags.SolidColor;
+            camera.backgroundColor = new Color(0.015f, 0.025f, 0.045f);
+            cameraObject.AddComponent<AudioListener>();
+        }
+    }
+}
