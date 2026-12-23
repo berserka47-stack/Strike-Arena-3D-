@@ -1,12 +1,12 @@
 # Strike Arena 3D
 
-An Android-first, landscape 3D team-arena social game prototype.
+An Android-first, landscape 3D outdoor village-world team challenge prototype.
 
 ## Current direction
 - Android-first landscape layout.
-- First-person-ready camera foundation and a warehouse arena blockout.
+- Outdoor village map foundation with residential streets, individual homes, shops, a community hall, central square, fountain, park, pond, gardens, trees, street furniture, and distant green hills.
 - Slow orbiting 3D camera for the title/menu backdrop.
-- Warehouse visual pass: route markings, start/finish signage, parkour platforms, and relay checkpoints.
+- Village challenge route with visible checkpoints, start/finish markers, and multiple routes through the town.
 - Main menu: PLAY ONLINE, FRIENDS, SETTINGS.
 - Private-room UI choices for 1v1 and 4v4 challenge formats.
 - Non-violent challenge setup previews: parkour race, team relay, and collect-and-deliver.
@@ -21,11 +21,12 @@ An Android-first, landscape 3D team-arena social game prototype.
 The competitive format is intended for non-violent arena challenges and team objectives.
 
 ## Prototype files
-- `Assets/Scripts/Bootstrap/WarehouseSceneBootstrap.cs`: creates the runtime camera, warehouse, menu, and mobile defaults.
+- `Assets/Scripts/Bootstrap/WarehouseSceneBootstrap.cs`: creates the runtime camera, village environment, menu, and mobile defaults.
 - `Assets/Scripts/Bootstrap/MobileRuntimeSettings.cs`: locks landscape orientation and sets a 60 FPS target.
 - `Assets/Scripts/Input/MobileArenaInput.cs`: reads safe movement, camera-look, jump, and interact input; attached to the runtime camera by the bootstrap.
 - `Assets/Scripts/UI/MainMenuController.cs`: main menu, 1v1/4v4 room-format choices, room-code entry preview, three non-violent challenge setup previews, player profile/cosmetic preview screens, friends search/invitation and lobby chat previews, plus graphics/audio settings previews.
-- `Assets/Scripts/Environment/WarehouseArenaBuilder.cs`: procedural warehouse blockout with route markings, parkour platforms, relay checkpoints, signage, and lighting.
+- `Assets/Scripts/Environment/VillageArenaBuilder.cs`: procedural outdoor village with homes, public buildings, streets, plaza, park, pond, gardens, trees, lamps, and challenge checkpoints.
+- `Assets/Scripts/Environment/WarehouseArenaBuilder.cs`: retained earlier indoor blockout; it is no longer the default environment.
 - `Assets/Scripts/Environment/ArenaBackdropOrbit.cs`: slow orbit camera for the title screen.
 - `Assets/Scripts/Rooms/RoomLobbyController.cs`: earlier standalone private-room UI preview; no online session.
 - `Assets/Scripts/Social/FriendsPanelController.cs`: earlier standalone friends/player-ID UI preview; no backend.
@@ -35,11 +36,11 @@ The competitive format is intended for non-violent arena challenges and team obj
 2. Copy the repository's `Assets/Scripts` folder into the new project's `Assets` folder.
 3. Create an empty scene and an empty GameObject named `PrototypeBootstrap`.
 4. Add the `WarehouseSceneBootstrap` component to it.
-5. Press Play to generate the blockout, menu, and camera at runtime.
+5. Press Play to generate the village blockout, menu, and camera at runtime.
 6. Review the Unity Console for errors before building.
 
 ## Honest build status
-This repository is still source code, not a complete Unity project. It does not include validated scenes, ProjectSettings, Android build configuration, or a tested APK. Package resolution, visual quality, performance, and script compatibility have not been validated in Unity.
+This repository is still source code, not a complete Unity project. It does not include validated scenes, ProjectSettings, Android build configuration, or a tested APK. Package resolution, visual quality, performance, and script compatibility have not been validated in Unity. The village is a procedural blockout made from primitive shapes; it still needs custom art assets, terrain shaping, material polish, and optimization before it can be called a finished map.
 
 The 1v1/4v4 room choices and room codes are interface previews only. They do not create real online sessions. Profile IDs and cosmetic selections are also local interface previews, not saved accounts or synchronized inventory. Friend search, invitations, chat, and settings choices are previews only; they are not sent, saved, or applied to gameplay. The mobile input component exposes input values but is not yet connected to a player movement controller or visible on-screen joystick graphics. Real rooms, friends, invitations, chat, and player identity require backend services and multi-client testing.
 
