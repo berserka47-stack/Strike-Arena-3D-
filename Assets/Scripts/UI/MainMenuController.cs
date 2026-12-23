@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Events;
+using UnityEngine.EventSystems;
 
 namespace StrikeArena.UI
 {
@@ -10,6 +11,7 @@ namespace StrikeArena.UI
         [SerializeField] private Font uiFont;
         private Canvas canvas;
         private GameObject currentScreen;
+        private string generatedRoomCode = "";
 
         private void Awake()
         {
@@ -22,43 +24,86 @@ namespace StrikeArena.UI
             var canvasObject = new GameObject("StrikeArenaCanvas");
             canvas = canvasObject.AddComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            canvasObject.AddComponent<CanvasScaler>().uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            canvasObject.GetComponent<CanvasScaler>().referenceResolution = new Vector2(1920, 1080);
-            canvasObject.GetComponent<CanvasScaler>().matchWidthOrHeight = 0.5f;
+            var scaler = canvasObject.AddComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1920, 1080);
+            scaler.matchWidthOrHeight = 0.5f;
             canvasObject.AddComponent<GraphicRaycaster>();
 
-            if (FindObjectOfType<UnityEngine.EventSystems.EventSystem>() == null)
+            if (FindObjectOfType<EventSystem>() == null)
             {
                 var eventSystem = new GameObject("EventSystem");
-                eventSystem.AddComponent<UnityEngine.EventSystems.EventSystem>();
-                eventSystem.AddComponent<UnityEngine.EventSystems.StandaloneInputModule>();
+                eventSystem.AddComponent<EventSystem>();
+                eventSystem.AddComponent<StandaloneInputModule>();
             }
         }
 
         private void ShowMainMenu()
         {
             var root = CreateScreen("MainMenu");
-            AddText(root.transform, gameTitle, 64, new Vector2(0, 330), new Vector2(900, 110));
-            AddText(root.transform, "DEVELOPED BY BAYNIYAZOV", 22, new Vector2(0, 255), new Vector2(700, 50));
-            AddButton(root.transform, "PLAY ONLINE", new Vector2(0, 90), () => ShowMessage("ONLINE ROOMS", "Private room and join-code lobby are the next milestone."));
-            AddButton(root.transform, "FRIENDS", new Vector2(0, -25), () => ShowMessage("FRIENDS", "Player search, friend requests and invitations."));
-            AddButton(root.transform, "SETTINGS", new Vector2(0, -140), () => ShowSettings());
-            AddText(root.transform, "ANDROID • MULTIPLAYER ARENA", 18, new Vector2(0, -430), new Vector2(700, 40));
+            AddText(root.transform, gameTitle, 68, new Vector2(0, 330), new Vector2(1000, 120));
+            AddText(root.transform, "DEVELOPED BY BAYNIYAZOV", 22, new Vector2(0, 250), new Vector2(700, 50));
+            AddButton(root.transform, "PLAY ONLINE", new Vector2(0, 90), ShowOnline);
+            AddButton(root.transform, "FRIENDS", new Vector2(0, -25), ShowFriends);
+            AddButton(root.transform, "SETTINGS", new Vector2(0, -140), ShowSettings);
+            AddText(root.transform, "ANDROID  |  MULTIPLAYER ARENA", 18, new Vector2(0, -430), new Vector2(700, 40));
+        }
+
+        private void ShowOnline()
+        {
+            var root = CreateScreen("OnlineRooms");
+            AddText(root.transform, "ONLINE ROOMS", 58, new Vector2(0, 330), new Vector2(900, 100));
+            AddText(root.transform, "Create a private room or enter a friend's room code.", 24, new Vector2(0, 230), new Vector2(1100, 60));
+            AddButton(root.transform, "CREATE PRIVATE ROOM", new Vector2(0, 110), CreateRoomPreview);
+
+            AddText(root.transform, "ROOM CODE", 22, new Vector2(0, -5), new Vector2(500, 45));
+            var codeInput = AddInputField(root.transform, "Enter room code", new Vector2(0, -70), new Vector2(520, 72));
+            AddButton(root.transform, "JOIN ROOM", new Vector2(0, -165), () => JoinRoomPreview(codeInput.text));
+            AddText(root.transform, "Preview interface — online connection is not active yet.", 18, new Vector2(0, -285), new Vector2(1100, 50));
+            AddButton(root.transform, "BACK", new Vector2(0, -405), ShowMainMenu);
+        }
+
+        private void CreateRoomPreview()
+        {
+            generatedRoomCode = Random.Range(100000, 999999).ToString();
+            var root = CreateScreen("RoomCreatedPreview");
+            AddText(root.transform, "PRIVATE ROOM", 56, new Vector2(0, 290), new Vector2(900, 90));
+            AddText(root.transform, "ROOM CODE", 24, new Vector2(0, 150), new Vector2(500, 50));
+            AddText(root.transform, generatedRoomCode, 72, new Vector2(0, 55), new Vector2(700, 100));
+            AddText(root.transform, "Share this sample code with your friends.", 22, new Vector2(0, -55), new Vector2(900, 55));
+            AddText(root.transform, "Demo only: this code does not create an online session.", 18, new Vector2(0, -130), new Vector2(1000, 50));
+            AddButton(root.transform, "BACK TO ROOMS", new Vector2(0, -280), ShowOnline);
+        }
+
+        private void JoinRoomPreview(string code)
+        {
+            var root = CreateScreen("JoinRoomPreview");
+            AddText(root.transform, "JOIN ROOM", 56, new Vector2(0, 270), new Vector2(900, 90));
+            string message = string.IsNullOrWhiteSpace(code)
+                ? "Please enter a room code first."
+                : "Code entered: " + code.Trim() + "\nOnline room joining will be connected in a later build.";
+            AddText(root.transform, message, 24, new Vector2(0, 70), new Vector2(1100, 150));
+            AddButton(root.transform, "BACK", new Vector2(0, -260), ShowOnline);
+        }
+
+        private void ShowFriends()
+        {
+            var root = CreateScreen("Friends");
+            AddText(root.transform, "FRIENDS", 58, new Vector2(0, 310), new Vector2(800, 100));
+            AddText(root.transform, "YOUR PLAYER ID", 22, new Vector2(0, 190), new Vector2(600, 50));
+            AddText(root.transform, "SA-000001  (sample ID)", 32, new Vector2(0, 125), new Vector2(700, 60));
+            AddText(root.transform, "FIND A PLAYER", 22, new Vector2(0, 20), new Vector2(600, 45));
+            AddInputField(root.transform, "Enter player ID", new Vector2(0, -45), new Vector2(520, 72));
+            AddText(root.transform, "Friend search and invitations are not connected yet.", 18, new Vector2(0, -145), new Vector2(1000, 50));
+            AddButton(root.transform, "BACK", new Vector2(0, -300), ShowMainMenu);
         }
 
         private void ShowSettings()
         {
             var root = CreateScreen("Settings");
-            AddText(root.transform, "SETTINGS", 56, new Vector2(0, 300), new Vector2(700, 90));
-            AddText(root.transform, "Graphics and audio options will be connected here.", 24, new Vector2(0, 100), new Vector2(1000, 70));
-            AddButton(root.transform, "BACK", new Vector2(0, -280), ShowMainMenu);
-        }
-
-        private void ShowMessage(string heading, string message)
-        {
-            var root = CreateScreen(heading);
-            AddText(root.transform, heading, 54, new Vector2(0, 280), new Vector2(900, 90));
-            AddText(root.transform, message, 24, new Vector2(0, 80), new Vector2(1100, 120));
+            AddText(root.transform, "SETTINGS", 58, new Vector2(0, 300), new Vector2(800, 100));
+            AddText(root.transform, "Graphics, sound and camera sensitivity options will be added here.", 24, new Vector2(0, 100), new Vector2(1100, 100));
+            AddText(root.transform, "Prototype settings screen", 18, new Vector2(0, 15), new Vector2(700, 45));
             AddButton(root.transform, "BACK", new Vector2(0, -280), ShowMainMenu);
         }
 
@@ -94,12 +139,58 @@ namespace StrikeArena.UI
             text.verticalOverflow = VerticalWrapMode.Overflow;
         }
 
+        private InputField AddInputField(Transform parent, string placeholder, Vector2 position, Vector2 dimensions)
+        {
+            var go = new GameObject("Input_" + placeholder);
+            go.transform.SetParent(parent, false);
+            var rect = go.AddComponent<RectTransform>();
+            rect.sizeDelta = dimensions;
+            rect.anchoredPosition = position;
+            var image = go.AddComponent<Image>();
+            image.color = new Color(0.10f, 0.15f, 0.22f, 1f);
+            var input = go.AddComponent<InputField>();
+
+            var textObject = new GameObject("Text");
+            textObject.transform.SetParent(go.transform, false);
+            var textRect = textObject.AddComponent<RectTransform>();
+            textRect.anchorMin = Vector2.zero;
+            textRect.anchorMax = Vector2.one;
+            textRect.offsetMin = new Vector2(18, 8);
+            textRect.offsetMax = new Vector2(-18, -8);
+            var text = textObject.AddComponent<Text>();
+            text.font = uiFont != null ? uiFont : Resources.GetBuiltinResource<Font>("Arial.ttf");
+            text.fontSize = 26;
+            text.color = Color.white;
+            text.alignment = TextAnchor.MiddleLeft;
+
+            var placeholderObject = new GameObject("Placeholder");
+            placeholderObject.transform.SetParent(go.transform, false);
+            var placeholderRect = placeholderObject.AddComponent<RectTransform>();
+            placeholderRect.anchorMin = Vector2.zero;
+            placeholderRect.anchorMax = Vector2.one;
+            placeholderRect.offsetMin = new Vector2(18, 8);
+            placeholderRect.offsetMax = new Vector2(-18, -8);
+            var placeholderText = placeholderObject.AddComponent<Text>();
+            placeholderText.font = text.font;
+            placeholderText.fontSize = 24;
+            placeholderText.fontStyle = FontStyle.Italic;
+            placeholderText.color = new Color(0.65f, 0.70f, 0.76f, 1f);
+            placeholderText.text = placeholder;
+            placeholderText.alignment = TextAnchor.MiddleLeft;
+
+            input.textComponent = text;
+            input.placeholder = placeholderText;
+            input.targetGraphic = image;
+            input.characterLimit = 16;
+            return input;
+        }
+
         private void AddButton(Transform parent, string label, Vector2 position, UnityAction action)
         {
             var go = new GameObject("Button_" + label);
             go.transform.SetParent(parent, false);
             var rect = go.AddComponent<RectTransform>();
-            rect.sizeDelta = new Vector2(520, 82);
+            rect.sizeDelta = new Vector2(560, 84);
             rect.anchoredPosition = position;
             var image = go.AddComponent<Image>();
             image.color = new Color(0.04f, 0.62f, 0.82f, 1f);
@@ -117,7 +208,7 @@ namespace StrikeArena.UI
             var text = labelObject.AddComponent<Text>();
             text.text = label;
             text.font = uiFont != null ? uiFont : Resources.GetBuiltinResource<Font>("Arial.ttf");
-            text.fontSize = 30;
+            text.fontSize = 28;
             text.fontStyle = FontStyle.Bold;
             text.alignment = TextAnchor.MiddleCenter;
             text.color = Color.white;
