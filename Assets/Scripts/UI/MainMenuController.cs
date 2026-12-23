@@ -43,11 +43,23 @@ namespace StrikeArena.UI
             var root = CreateScreen("MainMenu");
             AddText(root.transform, gameTitle, 68, new Vector2(0, 330), new Vector2(1000, 120));
             AddText(root.transform, "DEVELOPED BY BAYNIYAZOV", 22, new Vector2(0, 250), new Vector2(700, 50));
+            AddButton(root.transform, "EXPLORE VILLAGE", new Vector2(0, 215), EnterVillageExplore);
             AddButton(root.transform, "PLAY ONLINE", new Vector2(0, 115), ShowOnline);
             AddButton(root.transform, "PROFILE & STYLE", new Vector2(0, 15), ShowProfile);
             AddButton(root.transform, "FRIENDS", new Vector2(0, -85), ShowFriends);
             AddButton(root.transform, "SETTINGS", new Vector2(0, -185), ShowSettings);
             AddText(root.transform, "ANDROID  |  MULTIPLAYER ARENA", 18, new Vector2(0, -430), new Vector2(700, 40));
+        }
+
+        public void SetMenuVisible(bool visible)
+        {
+            if (canvas != null) canvas.enabled = visible;
+        }
+
+        private void EnterVillageExplore()
+        {
+            var session = FindObjectOfType<VillageExploreSession>();
+            if (session != null) session.EnterVillage();
         }
 
         private void ShowOnline()
