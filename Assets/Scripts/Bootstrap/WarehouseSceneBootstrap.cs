@@ -10,20 +10,20 @@ namespace StrikeArena.Bootstrap
     /// </summary>
     public sealed class WarehouseSceneBootstrap : MonoBehaviour
     {
-        [SerializeField] private bool createWarehouse = true;
+        [SerializeField] private bool createVillage = true;
         [SerializeField] private bool createMainMenu = true;
-        [SerializeField] private Vector3 cameraPosition = new Vector3(0f, 5.5f, -12f);
-        [SerializeField] private Vector3 cameraRotation = new Vector3(8f, 0f, 0f);
+        [SerializeField] private Vector3 cameraPosition = new Vector3(0f, 22f, -62f);
+        [SerializeField] private Vector3 cameraRotation = new Vector3(16f, 0f, 0f);
 
         private void Awake()
         {
             gameObject.AddComponent<MobileRuntimeSettings>();
             SetupCamera();
 
-            if (createWarehouse)
+            if (createVillage)
             {
-                var arenaRoot = new GameObject("WarehouseArena");
-                arenaRoot.AddComponent<WarehouseArenaBuilder>();
+                var arenaRoot = new GameObject("VillageArena");
+                arenaRoot.AddComponent<VillageArenaBuilder>();
             }
 
             if (createMainMenu)
